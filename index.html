@@ -183,6 +183,92 @@ textarea{min-height:84px;resize:vertical}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+/* ===== 報廢申請：自己的「赭褐」配色，跟請款（帳簿藍）、公告簽收（綠）分開 ===== */
+:root.mod-scrap{
+  --bg:#F3EEE9; --surface:#FFFFFF; --surface-2:#F8F3EE; --ink:#2A1E16; --muted:#6E5E52; --line:#E3D7CB;
+  --accent:#8A4A1F; --accent-ink:#FFFFFF; --accent-soft:#F3E4D6;
+  --band:#4A2A17; --band-ink:#FFFFFF; --band-muted:#DCC3AC; --gold:#E3A53A;
+}
+@media (prefers-color-scheme: dark){
+  :root.mod-scrap:not([data-theme="light"]){
+    --bg:#16100C; --surface:#211913; --surface-2:#2A2019; --ink:#F2E9E1; --muted:#B5A595; --line:#3E3026;
+    --accent:#E6A673; --accent-ink:#2A1608; --accent-soft:#3B2718;
+    --band:#2F1C10; --band-ink:#F7EEE6; --band-muted:#CFB59D; --gold:#E3A53A;
+  }
+}
+:root.mod-scrap[data-theme="dark"]{
+  --bg:#16100C; --surface:#211913; --surface-2:#2A2019; --ink:#F2E9E1; --muted:#B5A595; --line:#3E3026;
+  --accent:#E6A673; --accent-ink:#2A1608; --accent-soft:#3B2718;
+  --band:#2F1C10; --band-ink:#F7EEE6; --band-muted:#CFB59D; --gold:#E3A53A;
+}
+.modsw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modsw button{font:inherit;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;min-height:48px}
+.modsw button b{font-family:var(--display);font-size:17px;font-weight:900;letter-spacing:.06em}
+.modsw button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.modsw button i{font-style:normal;font-size:12px;font-weight:700;background:var(--seal);color:#fff;border-radius:999px;padding:1px 8px;min-width:22px}
+.modsw #mod-scrap[aria-pressed="false"]{border-left:4px solid #A0612F}
+.modsw #mod-pay[aria-pressed="false"]{border-left:4px solid #2E3F94}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.pastebox{background:var(--surface-2);border:1px dashed var(--accent);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
+.items{display:flex;flex-direction:column;gap:12px}
+.item{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.item.is-demo{border-left-color:#7A3FA8}
+.item-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.item-h .del{margin-left:auto;color:var(--seal)}
+.seg.mini button{padding:4px 12px;font-size:13px}
+.item-g{display:grid;grid-template-columns:1.1fr 2.4fr 1fr 1.1fr;gap:10px;align-items:end}
+.item-g .c-name{grid-column:span 1}
+.item-g .c-reason{grid-column:1 / span 3}
+.item-g .c-sub{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-height:46px}
+.item-g .c-sub b{font-size:18px}
+@media (max-width:620px){.item-g{grid-template-columns:1fr 1fr}.item-g .c-name{grid-column:1 / -1}.item-g .c-code{grid-column:1 / -1}.item-g .c-reason{grid-column:1 / -1}.item-g .c-sub{grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:baseline;min-height:0}}
+.totline{background:var(--accent-soft);color:var(--ink);border-radius:var(--r);padding:10px 14px;font-size:15px}
+.totline b{color:var(--accent);font-variant-numeric:tabular-nums}
+
+/* 紙本：照「配件庫存報廢申請單」格式，標楷體、A4 */
+.sp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:4px}
+.sp{--kai:"DFKai-SB","BiauKai","標楷體","TW-Kai","Kaiti TC","STKaiti","KaiTi",serif;position:relative;background:#fff;color:#111;font-family:var(--kai);min-width:660px;max-width:794px;margin:0 auto;padding:40px 46px 34px;border:1px solid #CFC6BC;box-shadow:0 10px 26px -20px rgba(0,0,0,.5);line-height:1.6;font-size:15px}
+.sp-co{text-align:center;font-size:15px;letter-spacing:.3em}
+.sp-title{text-align:center;font-size:26px;font-weight:700;letter-spacing:.12em;margin-top:2px}
+.sp-sub{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;font-size:14px;border-bottom:1.5px solid #111;padding:8px 0 6px;margin-bottom:14px}
+.sp-no{color:#555}
+.sp-sec{font-weight:700;font-size:16px;margin:14px 0 6px}
+.sp-tw{overflow:visible}
+.sp-t{width:100%;border-collapse:collapse;font-size:14px}
+.sp-t th{background:#4A4A4A;color:#fff;font-weight:700;padding:6px 5px;border:1px solid #4A4A4A;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sp-t td{border:1px solid #777;padding:5px 6px;vertical-align:middle}
+.sp-t td.c{text-align:center}.sp-t td.r{text-align:right;font-variant-numeric:tabular-nums}
+.sp-t tr.sp-sum td{font-weight:700;background:#F1F1F1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sp-imei{font-size:12px;color:#444}
+.sp-line{margin:8px 0 0;font-size:14.5px}
+.sp-red{color:#B8322A}
+.muted-p{color:#777}
+.sp-ol{margin:0;padding-left:24px;font-size:14.5px}
+.sp-ol li{margin:2px 0}
+.sp-k{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px}
+.sp-k th{border:1px solid #111;padding:5px;font-size:15px;letter-spacing:.3em;background:#F1F1F1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sp-k td{border:1px solid #111;height:150px;vertical-align:bottom;padding:8px 10px;text-align:center}
+.sp-sig{position:relative;height:88px;display:flex;align-items:center;justify-content:center}
+.sp-sig img{max-height:80px;max-width:92%}
+.sp-sig .sp-seal{position:absolute;right:2%;bottom:-6px;width:128px;max-height:none;opacity:.9;transform:rotate(-6deg)}
+.sp-sig .sp-st2{width:120px;max-height:none}
+.sp-wait{color:#999;font-size:15px}
+.sp-name{font-size:13px;color:#444}
+.sp-date{font-size:14px;margin-top:2px}
+.sp-wo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px;border:1px dashed #8A9AC8;border-radius:4px;padding:6px 10px}
+.sp-wo img{max-height:40px}
+.sp-note{font-size:12.5px;margin:12px 0 0;color:#333}
+.sp-stamp{position:absolute;top:22px;right:30px;width:150px;pointer-events:none}
+.sp-stamp.void{top:38%;left:50%;right:auto;width:300px;transform:translateX(-50%);opacity:.85}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  html.mod-scrap body{background:#fff}
+  html.mod-scrap body *{visibility:hidden}
+  html.mod-scrap .sp, html.mod-scrap .sp *{visibility:visible}
+  html.mod-scrap .sp{position:absolute;left:0;top:0;width:100%;min-width:0;max-width:none;border:0;box-shadow:none;padding:0;margin:0}
+  html.mod-scrap .sp-wrap{overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -350,8 +436,9 @@ function render(){
 }
 function applyView(){
   if(LIVE && (!S.code || !S.names.length)) return loginView();
+  if(S.mod==="scrap") return modSwitch()+scrapApplyView();
   var pend=S.reqs.filter(function(r){return r.status==="pending";}).length, rej=S.reqs.filter(function(r){return r.status==="rejected";}).length;
-  var h='<nav class="tabs"><button type="button" id="tab-list" data-act="tab" data-v="list" aria-pressed="'+(S.tab==="list"&&!S.detail)+'">請款單</button>'+
+  var h=modSwitch()+'<nav class="tabs"><button type="button" id="tab-list" data-act="tab" data-v="list" aria-pressed="'+(S.tab==="list"&&!S.detail)+'">請款單</button>'+
     '<button type="button" id="tab-new" data-act="tab" data-v="new" aria-pressed="'+(S.tab==="new"&&!S.detail)+'">'+(S.form&&S.form.editId?"修改請款單":"新增請款")+'</button>'+
     (LIVE?'<span class="who"><button type="button" class="link small" data-act="logout">登出</button></span>':'')+'</nav>';
   if(S.msg) h+='<div class="err">'+esc(S.msg)+'</div>';
@@ -512,7 +599,8 @@ function applyActions(r){
 function bossView(){
   if(!S.pin) return bossLogin();
   if(!S.hasSig || S.boss.sigMode) return sigSetup();
-  var h='';
+  if(S.mod==="scrap") return modSwitch()+scrapBossView();
+  var h=modSwitch();
   if(S.msg) h+='<div class="err">'+esc(S.msg)+'</div>';
   if(S.detail) return h+detailView(reqById(S.detail), true);
   var todo=S.reqs.filter(function(r){return r.status==="pending";}).sort(function(a,b){ return (b.urgent-a.urgent)||(a.at-b.at); });
@@ -907,6 +995,327 @@ function slipImage(){
       },"image/png");
     }, function(){ done(); S.msg="圖片產生失敗，請再試一次。"; render(); });
 }
+
+/* ===================================================================
+   報廢申請（配件／展示機）：總部填單 → 老闆核准 → 總部到大禾沖銷後按「已沖銷」結案
+   跟請款共用登入、留存簽名、老闆簽名與公司章；資料存在「報廢單」分頁
+   =================================================================== */
+var SST = {pending:["等老闆核准","warn"], approved:["已核准・待沖銷","info"], rejected:["已退回","seal"], done:["已沖銷","ok"], withdrawn:["已撤回","muted"]};
+var REASONS = ["機型停售","機齡過長","外觀損壞","功能故障","展示機汰換","包裝損壞無法販售"];
+S.mod="pay"; S.scraps=[]; S.sdetail=null; S.stab="list"; S.sform=null; S.sfilter="all"; S.sbusy=false; S.sact=null;
+(function(){ try{ var t=localStorage.getItem(SKEY); if(t){ var x=JSON.parse(t); if(x.mod) S.mod=x.mod; } }catch(e){} })();
+var _keep=keep; keep=function(){ _keep(); try{ var t=JSON.parse(localStorage.getItem(SKEY)||"{}"); t.mod=S.mod; localStorage.setItem(SKEY, JSON.stringify(t)); }catch(e){} };
+var _setStaff=setStaff; setStaff=function(j){ _setStaff(j); if(j && j.scraps) S.scraps=j.scraps; };
+
+function scrapById(id){ for(var i=0;i<S.scraps.length;i++) if(S.scraps[i].id===id) return S.scraps[i]; return null; }
+function supsert(r){ for(var i=0;i<S.scraps.length;i++) if(S.scraps[i].id===r.id){ S.scraps[i]=r; return; } S.scraps.unshift(r); }
+function sTotals(items){ var q=0,c=0; (items||[]).forEach(function(it){ var n=Number(it.qty)||0; q+=n; c+=n*(Number(it.cost)||0); }); return {n:(items||[]).length, qty:q, cost:Math.round(c)}; }
+function sKindTitle(items){
+  var a=0,b=0; (items||[]).forEach(function(it){ if(it.kind==="展示機") b++; else a++; });
+  if(b&&!a) return "展示機報廢申請單"; if(a&&b) return "配件／展示機庫存報廢申請單"; return "配件庫存報廢申請單";
+}
+function sReasonRank(r){ r=String(r||""); if(r.indexOf("停售")>=0) return 0; if(r.indexOf("機齡")>=0) return 2; return 1; }
+function sSorted(items){ return (items||[]).map(function(it,i){ return {it:it,i:i}; }).sort(function(a,b){ return (sReasonRank(a.it.reason)-sReasonRank(b.it.reason))||(a.i-b.i); }).map(function(x){ return x.it; }); }
+function rocLong(t){ var d=typeof t==="number"?new Date(t):new Date(String(t)+"T00:00:00"); if(isNaN(d)) return ""; return "民國"+(d.getFullYear()-1911)+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日"; }
+function rocShort(t){ var d=typeof t==="number"?new Date(t):new Date(String(t)+"T00:00:00"); if(isNaN(d)) return ""; return (d.getFullYear()-1911)+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate()); }
+function rocParts(t){ if(!t) return null; var d=typeof t==="number"?new Date(t):new Date(String(t)+"T00:00:00"); if(isNaN(d)) return null; return [d.getFullYear()-1911,d.getMonth()+1,d.getDate()]; }
+function nt(n){ return Math.round(Number(n)||0).toLocaleString("en-US"); }
+
+/* ---------- 本機樣板資料 ---------- */
+function seedScraps(){
+  var now=Date.now(), D=864e5, out=[];
+  function mk(o){
+    var at=now-o.ago, key=rocKey(at), r={id:"s"+at, no:"報"+key+"-01", status:o.status, at:at, by:o.by, bySig:"", baseDate:o.baseDate, baseText:"批發店點庫存",
+      items:o.items, explain:o.explain, approvedAt:0, approveNote:"", sigVer:0, rejectReason:"", rejectedAt:0, woAt:"", woBy:"", woSig:"", woNote:"", ver:1, demo:true,
+      log:[{t:at, who:o.by, what:"送出報廢申請"}]};
+    out.push(r); return r;
+  }
+  function day(n){ var d=new Date(now+n*D); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  mk({ago:3*60*60e3, by:"廖宛如", status:"pending", baseDate:day(-1), items:[
+      {kind:"配件",code:"A0102331",name:"(台)iPhone 12 原廠矽膠保護殼 藍",qty:4,cost:390,reason:"機型停售",imei:""},
+      {kind:"配件",code:"A0102988",name:"(台)Galaxy S21 透明軍規殼",qty:6,cost:180,reason:"機型停售",imei:""},
+      {kind:"展示機",code:"P0207719",name:"展示機 iPhone 13 128G 午夜色",qty:1,cost:9800,reason:"展示機汰換",imei:"356789104455120"},
+      {kind:"配件",code:"A0100442",name:"Micro USB 傳輸線 1M",qty:12,cost:45,reason:"機齡過長",imei:""}],
+    explain:"iPhone 12、Galaxy S21 已停產兩年以上，門市已無對應機型客群。\niPhone 13 展示機螢幕烙印、電池健康度 72%，已換新款展示機。\nMicro USB 線現行手機已不使用，連續 12 個月無銷售。"});
+  var b=mk({ago:3*D, by:"曾芳新", status:"approved", baseDate:day(-4), items:[
+      {kind:"配件",code:"A0103120",name:"(台)OPPO Reno7 皮套 黑",qty:3,cost:250,reason:"機型停售",imei:""},
+      {kind:"配件",code:"A0101876",name:"9H 滿版玻璃貼 iPhone 11",qty:15,cost:60,reason:"機齡過長",imei:""}],
+    explain:"OPPO Reno7 已無門市庫存機，皮套無法搭售。\niPhone 11 玻璃貼一年內銷售 2 片，庫存 15 片長期滯銷。"});
+  b.no="報"+rocKey(b.at)+"-02"; b.approvedAt=b.at+20*3600e3; b.approveNote="沖銷完把實體集中到總部倉，下次一起處理"; b.ver=2; b.log.push({t:b.approvedAt, who:"老闆", what:"核准"});
+  return out;
+}
+function sdb(){ var db=ldb(); if(!db.scraps){ db.scraps=seedScraps(); lsave(); } return db; }
+function sfind(db,id){ for(var i=0;i<db.scraps.length;i++) if(db.scraps[i].id===id) return db.scraps[i]; lerr("gone"); }
+function sclean(f){
+  var items=(f.items||[]).map(function(it){ return {kind:it.kind==="展示機"?"展示機":"配件", code:String(it.code||"").trim(), name:String(it.name||"").trim(), qty:it.kind==="展示機"?1:Math.round(Number(it.qty)||0), cost:Math.round(Number(it.cost)||0), reason:String(it.reason||"").trim(), imei:it.kind==="展示機"?String(it.imei||"").trim():""}; });
+  if(!items.length) lerr("fields");
+  items.forEach(function(it){ if(!it.name||!(it.qty>0)||it.cost<0||!it.reason||(it.kind==="展示機"&&!it.imei)) lerr("fields"); });
+  return {items:items, baseDate:String(f.baseDate||""), baseText:String(f.baseText||"批發店點庫存"), explain:String(f.explain||"")};
+}
+(function(){
+  var _ll=Local.list; Local.list=function(d){ var o=_ll(d); o.scraps=sdb().scraps.map(strip); return o; };
+  Local.scrapSubmit=function(d){ var db=sdb(), sg=localSig(db,d.me,d.sigp), f=sclean(d.req), at=Date.now(), key=rocKey(at);
+    db.sseq=db.sseq||{}; db.sseq[key]=(db.sseq[key]||0)+1;
+    var r={id:"s"+at, no:"報"+key+"-"+pad(db.sseq[key]), status:"pending", at:at, by:d.me, bySig:sg, approvedAt:0, approveNote:"", sigVer:0, rejectReason:"", rejectedAt:0, woAt:"", woBy:"", woSig:"", woNote:"", ver:1, log:[{t:at, who:d.me, what:"送出報廢申請"}]};
+    for(var k in f) r[k]=f[k]; db.scraps.unshift(r); lsave(); return {req:strip(r)}; };
+  Local.scrapResubmit=function(d){ var db=sdb(), r=sfind(db,d.id); if(r.status!=="rejected") lerr("state"); if(r.ver!==d.ver) lerr("ver"); var sg=localSig(db,d.me,d.sigp), f=sclean(d.req);
+    for(var k in f) r[k]=f[k]; r.by=d.me; r.bySig=sg; r.status="pending"; r.rejectReason=""; r.rejectedAt=0; r.ver++; r.log.push({t:Date.now(), who:d.me, what:"修改後重新送出"}); lsave(); return {req:strip(r)}; };
+  Local.scrapWithdraw=function(d){ var db=sdb(), r=sfind(db,d.id); if(r.status!=="pending") lerr("state"); r.status="withdrawn"; r.ver++; r.log.push({t:Date.now(), who:d.me||r.by, what:"撤回"}); lsave(); return {req:strip(r)}; };
+  Local.scrapWriteOff=function(d){ var db=sdb(), r=sfind(db,d.id); if(r.status!=="approved") lerr("state"); var sg=localSig(db,d.me,d.sigp);
+    r.status="done"; r.woAt=d.date||today(); r.woBy=d.me; r.woSig=sg; r.woNote=d.note||""; r.ver++; r.log.push({t:Date.now(), who:d.me, what:"大禾沖銷完成，結案"}); lsave(); return {req:strip(r)}; };
+  Local.gmScrapApprove=function(d){ var db=sdb(); if(d.pin!==db.pin) lerr("pin"); if(!db.sigVer) lerr("nosig"); var r=sfind(db,d.id); if(r.status!=="pending") lerr("state"); if(r.ver!==d.ver) lerr("ver");
+    r.status="approved"; r.approvedAt=Date.now(); r.approveNote=d.note||""; r.sigVer=db.sigVer; r.ver++; r.log.push({t:r.approvedAt, who:"老闆", what:"核准"}); lsave(); return {req:strip(r)}; };
+  Local.gmScrapReject=function(d){ var db=sdb(); if(d.pin!==db.pin) lerr("pin"); var r=sfind(db,d.id); if(r.status!=="pending") lerr("state"); if(r.ver!==d.ver) lerr("ver"); if(!d.reason) lerr("reason");
+    r.status="rejected"; r.rejectedAt=Date.now(); r.rejectReason=d.reason; r.ver++; r.log.push({t:r.rejectedAt, who:"老闆", what:"退回"}); lsave(); return {req:strip(r)}; };
+})();
+
+/* ---------- 畫面：模組切換 ---------- */
+function modSwitch(){
+  var sp=S.scraps.filter(function(r){ return r.status==="pending"; }).length, sa=S.scraps.filter(function(r){ return r.status==="approved"; }).length;
+  var pp=S.reqs.filter(function(r){ return r.status==="pending"; }).length;
+  var badgeS=S.view==="boss"?sp:sa, badgeP=S.view==="boss"?pp:0;
+  return '<nav class="modsw" aria-label="選擇單據">'+
+    '<button type="button" id="mod-pay" data-act="sMod" data-v="pay" aria-pressed="'+(S.mod==="pay")+'"><b>請款單</b>'+(badgeP?'<i>'+badgeP+'</i>':'')+'</button>'+
+    '<button type="button" id="mod-scrap" data-act="sMod" data-v="scrap" aria-pressed="'+(S.mod==="scrap")+'"><b>報廢申請</b>'+(badgeS?'<i>'+badgeS+'</i>':'')+'</button></nav>';
+}
+function scard(r){
+  var st=SST[r.status]||["",""], t=sTotals(r.items), kinds=sKindTitle(r.items).replace("申請單","");
+  var names=(r.items||[]).slice(0,3).map(function(it){ return it.name; }).join("、")+((r.items||[]).length>3?" 等":"");
+  return '<button type="button" class="card" data-act="sOpen" data-id="'+esc(r.id)+'">'+
+    '<span class="t">'+esc(kinds)+'・'+t.n+' 項 '+t.qty+' 件'+(r.demo?' <span class="demo">範例</span>':'')+'</span>'+
+    '<span class="a">'+money(t.cost)+'</span>'+
+    '<span class="m">'+esc(r.no)+'・'+esc(r.by)+' 送出 '+fmt(r.at)+'<br>'+esc(names)+'</span>'+
+    '<span class="s"><span class="pill '+st[1]+'">'+st[0]+'</span></span></button>';
+}
+
+/* ---------- 總部：列表 / 填單 / 詳細 ---------- */
+function scrapApplyView(){
+  var h='<nav class="tabs"><button type="button" id="stab-list" data-act="sTab" data-v="list" aria-pressed="'+(S.stab==="list"&&!S.sdetail)+'">報廢單</button>'+
+    '<button type="button" id="stab-new" data-act="sTab" data-v="new" aria-pressed="'+(S.stab==="new"&&!S.sdetail)+'">'+(S.sform&&S.sform.editId?"修改報廢單":"新增報廢申請")+'</button>'+
+    (LIVE?'<span class="who"><button type="button" class="link small" data-act="logout">登出</button></span>':'')+'</nav>';
+  if(S.msg) h+='<div class="err">'+esc(S.msg)+'</div>';
+  if(S.sdetail) return h+scrapDetail(scrapById(S.sdetail), false);
+  if(S.stab==="new") return h+scrapForm();
+  var rej=S.scraps.filter(function(r){ return r.status==="rejected"; }).length;
+  if(rej) h+='<div class="reject">有 '+rej+' 張報廢單被老闆退回，點開看原因，修改後可以重新送出。</div>';
+  var c={pending:0,approved:0}, cost=0; S.scraps.forEach(function(r){ if(c[r.status]!=null) c[r.status]++; if(r.status==="approved") cost+=sTotals(r.items).cost; });
+  h+='<div class="sum"><div><b>'+c.pending+' 張</b><span>等老闆核准</span></div><div><b>'+c.approved+' 張</b><span>已核准、還沒到大禾沖銷</span></div><div><b class="num">'+money(cost)+'</b><span>待沖銷帳面成本</span></div></div>';
+  var F=[["all","全部"],["pending","等核准"],["approved","待沖銷"],["done","已沖銷"],["rejected","退回／撤回"]];
+  h+='<div class="row"><div class="seg grow" role="group" aria-label="篩選">'+F.map(function(f){ return '<button type="button" id="sft-'+f[0]+'" data-act="sFilter" data-v="'+f[0]+'" aria-pressed="'+(S.sfilter===f[0])+'">'+f[1]+'</button>'; }).join("")+'</div>'+
+    '<button type="button" class="btn quiet sm" data-act="reload">'+(S.loading?'<span class="spin"></span>':'重新整理')+'</button></div>';
+  var rows=S.scraps.filter(function(r){ var f=S.sfilter; if(f==="all") return true; if(f==="rejected") return r.status==="rejected"||r.status==="withdrawn"; return r.status===f; });
+  if(S.loading && !S.loaded) return h+'<div class="empty"><span class="spin"></span> 讀取中…</div>';
+  if(!rows.length) return h+'<div class="empty">'+(S.scraps.length?'沒有符合的報廢單。':'還沒有報廢單。按上面「新增報廢申請」送出第一張。')+'</div>';
+  return h+'<div class="list">'+rows.map(scard).join("")+'</div>';
+}
+function blankScrap(){ return {editId:null, ver:0, by:S.lastBy||"", baseDate:today(), baseText:"批發店點庫存", items:[{kind:"配件",code:"",name:"",qty:"1",cost:"",reason:"",imei:""}], explain:"", paste:false}; }
+function scrapForm(){
+  var f=S.sform||(S.sform=blankScrap()), t=sTotals(f.items);
+  var h='<section class="panel"><div class="eyebrow">'+(f.editId?"修改後重新送出":"新增報廢申請")+'</div><h1>'+(f.editId?"修改報廢申請單":"填寫報廢申請單")+'</h1>'+
+    '<p class="muted small" style="margin:0">配件和展示機填在同一張。展示機一台一列，要填 IMEI。老闆核准後，再到大禾統一沖銷。</p>';
+  h+='<label class="f" for="sf-by">承辦人<select id="sf-by"><option value="">請選擇</option>'+S.names.map(function(n){ return '<option'+(f.by===n?' selected':'')+'>'+esc(n)+'</option>'; }).join("")+'</select></label>';
+  h+='<div class="grid2"><label class="f" for="sf-base">盤點基準日<input type="date" id="sf-base" value="'+esc(f.baseDate)+'"></label>'+
+     '<label class="f" for="sf-basetext">盤點基準<span class="hint">會印在單子上，例如「批發店點庫存」</span><input type="text" id="sf-basetext" value="'+esc(f.baseText)+'"></label></div>';
+  h+='<div class="sec-h"><h2>報廢明細</h2><button type="button" class="link small" data-act="sPasteToggle">'+(f.paste?"收起":"從 Excel 貼上")+'</button></div>';
+  if(f.paste) h+='<div class="pastebox"><label class="f" for="sf-paste">從 Excel 複製幾列貼在這裡<span class="hint">欄位順序：商品編號、商品名稱、數量、單位成本、報廢原因（報廢原因可以不貼，之後再選）</span><textarea id="sf-paste" placeholder="A0102331&#9;(台)iPhone 12 矽膠殼&#9;4&#9;390&#9;機型停售"></textarea></label>'+
+    '<div class="row"><button type="button" class="btn sm" data-act="sPasteApply">加入明細</button><span class="small muted" id="sf-paste-msg"></span></div></div>';
+  h+='<datalist id="reasons">'+REASONS.map(function(r){ return '<option value="'+r+'">'; }).join("")+'</datalist><div class="items">';
+  f.items.forEach(function(it,i){
+    var demo=it.kind==="展示機", sub=(demo?1:(Number(it.qty)||0))*(Number(it.cost)||0);
+    h+='<div class="item'+(demo?' is-demo':'')+'"><div class="item-h"><b>第 '+(i+1)+' 項</b>'+
+      '<div class="seg mini" role="group" aria-label="類型"><button type="button" data-act="sKind" data-i="'+i+'" data-v="配件" aria-pressed="'+(!demo)+'">配件</button><button type="button" data-act="sKind" data-i="'+i+'" data-v="展示機" aria-pressed="'+demo+'">展示機</button></div>'+
+      (f.items.length>1?'<button type="button" class="link small del" data-act="sDel" data-i="'+i+'">刪除</button>':'')+'</div>'+
+      '<div class="item-g">'+
+      '<label class="f c-code" for="si-'+i+'-code">商品編號<input type="text" id="si-'+i+'-code" value="'+esc(it.code)+'" autocomplete="off"></label>'+
+      '<label class="f c-name" for="si-'+i+'-name">商品名稱<input type="text" id="si-'+i+'-name" value="'+esc(it.name)+'" autocomplete="off"></label>'+
+      (demo?'<label class="f c-imei" for="si-'+i+'-imei">IMEI<input type="text" inputmode="numeric" id="si-'+i+'-imei" value="'+esc(it.imei)+'" autocomplete="off"></label>'
+           :'<label class="f c-qty" for="si-'+i+'-qty">數量<input type="text" inputmode="numeric" id="si-'+i+'-qty" value="'+esc(it.qty)+'" autocomplete="off"></label>')+
+      '<label class="f c-cost" for="si-'+i+'-cost">單位成本<input type="text" inputmode="numeric" id="si-'+i+'-cost" value="'+esc(it.cost)+'" autocomplete="off"></label>'+
+      '<label class="f c-reason" for="si-'+i+'-reason">報廢原因<input type="text" id="si-'+i+'-reason" list="reasons" value="'+esc(it.reason)+'" placeholder="點一下選，或自己打"></label>'+
+      '<div class="c-sub"><span class="small muted">金額</span><b class="num">'+nt(sub)+'</b></div></div></div>';
+  });
+  h+='</div><div class="row"><button type="button" class="btn quiet sm" data-act="sAdd" data-v="配件">＋ 加一項配件</button><button type="button" class="btn quiet sm" data-act="sAdd" data-v="展示機">＋ 加一台展示機</button></div>';
+  h+='<div class="totline">合計 <b>'+t.n+'</b> 項、<b>'+t.qty+'</b> 件，帳面成本 <b>NT$ '+nt(t.cost)+'</b> 元</div>';
+  h+='<label class="f" for="sf-explain">報廢理由說明<span class="hint">一行一點，單子上會自動編號。寫清楚為什麼這些要報廢</span><textarea id="sf-explain" rows="4">'+esc(f.explain)+'</textarea></label>';
+  h+=mySigHtml("sf", f.by, "承辦人");
+  h+='<div id="sf-msg" class="err" hidden></div>';
+  h+='<div class="row"><button type="button" class="btn grow" id="btn-ssubmit" data-act="sSubmit">'+(S.sbusy?'<span class="spin"></span> 送出中…':(f.editId?'重新送出給老闆':'送出給老闆核准'))+'</button>'+
+    (f.editId?'<button type="button" class="btn quiet" data-act="sCancelEdit">取消修改</button>':'')+'</div>';
+  return h+'</section>';
+}
+function saveScrapForm(){
+  var f=S.sform; if(!f || !$("sf-by")) return;
+  f.by=val("sf-by"); f.baseDate=val("sf-base"); f.baseText=val("sf-basetext"); f.explain=$("sf-explain")?$("sf-explain").value:f.explain;
+  f.items.forEach(function(it,i){ ["code","name","qty","cost","reason","imei"].forEach(function(k){ var e=$("si-"+i+"-"+k); if(e) it[k]=e.value.trim(); }); });
+}
+
+/* ---------- 紙本：照「配件庫存報廢申請單」格式 ---------- */
+function signCell(img, name, t, extra){
+  var p=rocParts(t);
+  return '<div class="sp-sig">'+(img?'<img alt="'+esc(name||"")+'簽名" src="'+img+'">':'')+(extra||'')+'</div>'+
+    (name?'<div class="sp-name">'+esc(name)+'</div>':'')+
+    '<div class="sp-date">日期：'+(p?p[0]+' 年 '+p[1]+' 月 '+p[2]+' 日':'　　年　　月　　日')+'</div>';
+}
+function scrapPaper(r){
+  var items=sSorted(r.items), t=sTotals(items), sig=sigOf(r), ok=(r.status==="approved"||r.status==="done");
+  var h='<article class="sp" id="sp-paper">';
+  if(r.status==="done") h+='<img class="sp-stamp" alt="已沖銷章" src="'+stampRect("已沖銷", rocDot(r.woAt), "rgba(32,64,150,.88)", -10)+'">';
+  if(r.status==="withdrawn") h+='<img class="sp-stamp void" alt="作廢章" src="'+stampRect("作廢", rocDot((r.log&&r.log.length)?r.log[r.log.length-1].t:Date.now()), "rgba(110,118,130,.9)", -14)+'">';
+  h+='<div class="sp-co">倚盟電訊</div><div class="sp-title">'+sKindTitle(items)+'</div>'+
+    '<div class="sp-sub"><span>申請日期：'+rocLong(r.at)+'</span><span>盤點基準：'+rocShort(r.baseDate)+' '+esc(r.baseText||"")+'</span><span class="sp-no">單號 '+esc(r.no)+'</span></div>';
+  h+='<div class="sp-sec">（一）報廢明細</div><div class="sp-tw"><table class="sp-t"><thead><tr><th>項次</th><th>商品編號</th><th>商品名稱</th><th>數量</th><th>單位成本</th><th>金額</th><th>報廢原因</th></tr></thead><tbody>';
+  items.forEach(function(it,i){
+    var q=it.kind==="展示機"?1:it.qty;
+    h+='<tr><td class="c">'+(i+1)+'</td><td class="c">'+esc(it.code)+'</td><td>'+esc(it.name)+(it.kind==="展示機"?'<div class="sp-imei">展示機　IMEI '+esc(it.imei)+'</div>':'')+'</td><td class="r">'+q+'</td><td class="r">'+nt(it.cost)+'</td><td class="r">'+nt(q*it.cost)+'</td><td class="c">'+esc(it.reason)+'</td></tr>';
+  });
+  h+='<tr class="sp-sum"><td colspan="3" class="c">合　計</td><td class="r">'+t.qty+'</td><td></td><td class="r">'+nt(t.cost)+'</td><td></td></tr></tbody></table></div>';
+  h+='<p class="sp-line">合計 '+t.n+' 項、'+t.qty+' 件，帳面成本 NT$ '+nt(t.cost)+' 元。</p>';
+  var ex=String(r.explain||"").split(/\n+/).map(function(s){ return s.trim(); }).filter(String);
+  h+='<div class="sp-sec">（二）報廢理由說明</div>'+(ex.length?'<ol class="sp-ol">'+ex.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("")+'</ol>':'<p class="sp-line muted-p">（未填寫）</p>');
+  var boss='';
+  if(ok){ boss=signCell(sig,"",r.approvedAt,(S.seal?'<img class="sp-seal" alt="倚盟電訊有限公司章" src="'+S.seal+'">':'')); }
+  else if(r.status==="rejected"){ boss=signCell("","",r.rejectedAt,'<img class="sp-st2" alt="退回章" src="'+stampRect("退回", rocDot(r.rejectedAt), "rgba(196,40,32,.88)", -8)+'">'); }
+  else boss=signCell("","",0,'<span class="sp-wait">'+(r.status==="withdrawn"?'已撤回':'等待核准')+'</span>');
+  h+='<div class="sp-sec">（三）核決</div><table class="sp-k"><tr><th>承辦人</th><th>主管核准</th></tr><tr><td>'+signCell(r.bySig, r.by, r.at)+'</td><td>'+boss+'</td></tr></table>';
+  if(r.approveNote) h+='<p class="sp-line">主管備註：'+esc(r.approveNote)+'</p>';
+  if(r.status==="rejected") h+='<p class="sp-line sp-red">退回原因：'+esc(r.rejectReason)+'</p>';
+  if(r.status==="done") h+='<div class="sp-wo"><span>沖銷紀錄：'+rocShort(r.woAt)+' 由 '+esc(r.woBy)+' 於大禾完成庫存沖銷'+(r.woNote?'（'+esc(r.woNote)+'）':'')+'</span>'+(r.woSig?'<img alt="'+esc(r.woBy)+'簽名" src="'+r.woSig+'">':'')+'</div>';
+  h+='<p class="sp-note">※ 本單經核准後，依報廢品項辦理系統庫存沖銷並留存實體處理紀錄。</p>';
+  return h+'</article>';
+}
+function scrapDetail(r, boss){
+  if(!r) return '<div class="empty">找不到這張報廢單。<button type="button" class="link" data-act="sBack">回列表</button></div>';
+  var st=SST[r.status]||["",""];
+  var h='<div class="row"><button type="button" class="btn quiet sm" data-act="sBack">← 回列表</button><span class="pill '+st[1]+'">'+st[0]+'</span>'+(r.demo?'<span class="demo">範例</span>':'')+'<span class="grow"></span>'+
+    '<button type="button" class="btn sm" data-act="sPrint">列印／存成 PDF</button></div>';
+  if(r.status==="rejected") h+='<div class="reject"><b>老闆退回原因：</b>'+esc(r.rejectReason)+'</div>';
+  h+='<div class="sp-wrap">'+scrapPaper(r)+'</div>';
+  h+= boss ? scrapBossActions(r) : scrapApplyActions(r);
+  h+='<section class="panel"><h2>處理紀錄</h2><ul class="timeline">'+(r.log||[]).map(function(l){ return '<li><span>'+fmt(l.t)+'</span><b style="font-weight:500">'+esc(l.who)+'　'+esc(l.what)+'</b></li>'; }).join("")+'</ul></section>';
+  return h;
+}
+function scrapApplyActions(r){
+  if(r.status==="pending"){
+    var h='<section class="panel"><h2>等老闆核准中</h2><div class="small muted">送錯了可以先撤回，撤回後老闆那邊就看不到。</div>';
+    if(S.sact==="withdraw") h+='<div class="row"><span class="grow small">確定撤回這張報廢單？</span><button type="button" class="btn danger sm" data-act="sWithdrawYes">確定撤回</button><button type="button" class="btn quiet sm" data-act="sActNone">不要</button></div>';
+    else h+='<div class="row"><button type="button" class="btn dangerq sm" data-act="sWithdraw">撤回報廢單</button></div>';
+    return h+'</section>';
+  }
+  if(r.status==="rejected") return '<section class="panel"><h2>修改後重新送出</h2><div class="small muted">照老闆的意見改好，會用同一個單號重新送給老闆。</div><div class="row"><button type="button" class="btn" data-act="sEdit">修改這張報廢單</button></div></section>';
+  if(r.status==="approved"){
+    if(S.woBy==null) S.woBy=S.lastBy||"";
+    return '<section class="panel"><h2>到大禾沖銷後，按「已沖銷」結案</h2><div class="small muted">老闆已核准。請到大禾把這些品項做庫存沖銷，完成後在這裡登記，這張單就結案。</div>'+
+      '<label class="f" for="wo-by">沖銷人<select id="wo-by"><option value="">請選擇</option>'+S.names.map(function(n){ return '<option'+(S.woBy===n?' selected':'')+'>'+esc(n)+'</option>'; }).join("")+'</select></label>'+
+      mySigHtml("wo", S.woBy, "沖銷人")+
+      '<div class="grid2"><label class="f" for="wo-date">沖銷日期<input type="date" id="wo-date" value="'+today()+'"></label><label class="f" for="wo-note">大禾單號或備註<span class="hint">可以不填</span><input type="text" id="wo-note"></label></div>'+
+      '<div id="wo-msg" class="err" hidden></div><div class="row"><button type="button" class="btn" data-act="sWriteOff">'+(S.sbusy?'<span class="spin"></span> 儲存中…':'已沖銷，結案')+'</button></div></section>';
+  }
+  return '';
+}
+
+/* ---------- 老闆 ---------- */
+function scrapBossView(){
+  var h='';
+  if(S.msg) h+='<div class="err">'+esc(S.msg)+'</div>';
+  if(S.sdetail) return h+scrapDetail(scrapById(S.sdetail), true);
+  var todo=S.scraps.filter(function(r){ return r.status==="pending"; }).sort(function(a,b){ return a.at-b.at; });
+  var done=S.scraps.filter(function(r){ return r.status!=="pending"&&r.status!=="withdrawn"; }).sort(function(a,b){ return Math.max(b.approvedAt||0,b.rejectedAt||0)-Math.max(a.approvedAt||0,a.rejectedAt||0); });
+  var cost=todo.reduce(function(s,r){ return s+sTotals(r.items).cost; },0);
+  h+='<div class="sum"><div><b>'+todo.length+' 張</b><span>報廢申請等你核准</span></div><div><b class="num">'+money(cost)+'</b><span>待核准帳面成本</span></div></div>';
+  h+='<nav class="tabs"><button type="button" data-act="sBtab" data-v="todo" aria-pressed="'+((S.boss.stab||"todo")==="todo")+'">等你核准（'+todo.length+'）</button><button type="button" data-act="sBtab" data-v="done" aria-pressed="'+(S.boss.stab==="done")+'">已處理</button>'+
+    '<span class="who"><button type="button" class="link small" data-act="reload">'+(S.loading?'<span class="spin"></span>':'重新整理')+'</button><button type="button" class="link small" data-act="bossMenu">設定</button><button type="button" class="link small" data-act="bossOut">登出</button></span></nav>';
+  if(S.boss.menu) h+=bossMenu();
+  var rows=(S.boss.stab||"todo")==="todo"?todo:done.slice(0,60);
+  if(!rows.length) return h+'<div class="empty">'+((S.boss.stab||"todo")==="todo"?'目前沒有要核准的報廢申請。':'還沒有處理過的報廢申請。')+'</div>';
+  return h+'<div class="list">'+rows.map(scard).join("")+'</div>';
+}
+function scrapBossActions(r){
+  if(r.status!=="pending") return '<section class="panel"><div class="small muted">這張已經'+(SST[r.status]||[""])[0]+'。</div></section>';
+  var sig=S.sigs[Object.keys(S.sigs).map(Number).sort(function(a,b){return b-a;})[0]]||"", t=sTotals(r.items);
+  return '<section class="panel"><h2>核准</h2><div class="small muted">按下核准，你的簽名和公司章會蓋在「主管核准」欄，總部就可以到大禾沖銷。</div>'+
+    (sig?'<div class="sigprev"><img alt="你的簽名" src="'+sig+'"></div>':'')+
+    '<label class="f" for="sap-note">給總部的備註<span class="hint">可以不填</span><input type="text" id="sap-note"></label>'+
+    '<button type="button" class="btn" data-act="sApprove">'+(S.sbusy==="approve"?'<span class="spin"></span> 核准中…':'核准報廢 '+t.n+' 項、帳面成本 '+money(t.cost))+'</button></section>'+
+    '<section class="panel"><h2>退回</h2><div class="small muted">寫下原因，總部改好可以重新送。</div>'+
+    '<label class="f" for="srj-reason">退回原因<textarea id="srj-reason" placeholder="例如：iPhone 13 展示機先留著當備品"></textarea></label>'+
+    '<div id="srj-msg" class="err" hidden></div><div class="row"><button type="button" class="btn dangerq" data-act="sReject">'+(S.sbusy==="reject"?'<span class="spin"></span> 退回中…':'退回這張報廢單')+'</button></div></section>';
+}
+
+/* ---------- 掛進原本的畫面 ---------- */
+var _saveForm=saveForm; saveForm=function(){ _saveForm(); saveScrapForm(); };
+var _render=render;
+render=function(){
+  document.documentElement.classList.toggle("mod-scrap", S.mod==="scrap");
+  _render();
+  var brand=document.querySelector(".brand"); if(brand){ brand.querySelector("b").textContent=S.mod==="scrap"?"倚盟報廢申請":"倚盟請款簽核"; brand.querySelector("span").textContent=S.mod==="scrap"?"配件・展示機報廢・老闆線上核准":"重要請款・老闆線上核准"; }
+  try{ document.title=S.mod==="scrap"?"倚盟報廢申請":"倚盟請款簽核"; }catch(e){}
+};
+function scrapRestorePins(keepv){ for(var k in keepv){ var e=$(k); if(e) e.value=keepv[k]; } }
+function sMsg(id,txt){ var m=$(id); if(m){ m.hidden=false; m.textContent=txt; m.scrollIntoView({block:"center"}); } }
+function sFail(e,id){ S.sbusy=false; render(); if(id&&$(id)) sMsg(id,errText(e)); else { S.msg=errText(e); load(); } }
+function parsePaste(txt){
+  var out=[]; String(txt||"").split(/\r?\n/).forEach(function(line){
+    if(!line.trim()) return; var c=line.split("\t"); if(c.length<2) c=line.split(/\s{2,}|,/);
+    c=c.map(function(s){ return s.trim(); });
+    var qty=Number(String(c[2]||"").replace(/,/g,"")), cost=Number(String(c[3]||"").replace(/[,$NT\s]/g,""));
+    if(!c[1] || isNaN(qty)) return;
+    out.push({kind:/展示/.test(c[1])?"展示機":"配件", code:c[0]||"", name:c[1], qty:String(/展示/.test(c[1])?1:(qty||1)), cost:isNaN(cost)?"":String(cost), reason:c[4]||"", imei:""});
+  });
+  return out;
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest("[data-act]"); if(!t) return;
+  var act=t.getAttribute("data-act"), v=t.getAttribute("data-v"), i=Number(t.getAttribute("data-i"));
+  if(act==="view"||act==="bossOut"||act==="logout"){ S.sdetail=null; S.sact=null; if(act!=="view") render(); return; }
+  if(act.indexOf("s")!==0 || act==="submit" || act==="sigChange" || act==="sigCancel" || act==="sigClear" || act==="sigSave" || act==="sigChg" || act==="sigChgNo") return;
+  if(act==="sMod"){ if(S.mod===v) return; saveScrapForm(); S.mod=v; S.msg=""; S.detail=null; S.sdetail=null; keep(); render(); window.scrollTo(0,0); }
+  else if(act==="sTab"){ saveScrapForm(); S.stab=v; S.sdetail=null; S.sact=null; S.msg=""; if(v==="new"&&!S.sform) S.sform=blankScrap(); render(); window.scrollTo(0,0); }
+  else if(act==="sFilter"){ S.sfilter=v; render(); }
+  else if(act==="sOpen"){ saveScrapForm(); S.sdetail=t.getAttribute("data-id"); S.sact=null; S.msg=""; S.woBy=S.lastBy||""; delete S.sigChange.wo; delete PADS["wo-sig"]; render(); window.scrollTo(0,0); }
+  else if(act==="sBack"){ S.sdetail=null; S.sact=null; S.msg=""; render(); }
+  else if(act==="sBtab"){ S.boss.stab=v; render(); }
+  else if(act==="sKind"){ saveScrapForm(); var it=S.sform.items[i]; it.kind=v; if(v==="展示機") it.qty="1"; render(); }
+  else if(act==="sAdd"){ saveScrapForm(); S.sform.items.push({kind:v,code:"",name:"",qty:"1",cost:"",reason:v==="展示機"?"展示機汰換":"",imei:""}); render(); var n=$("si-"+(S.sform.items.length-1)+"-code"); if(n) n.focus(); }
+  else if(act==="sDel"){ saveScrapForm(); S.sform.items.splice(i,1); render(); }
+  else if(act==="sPasteToggle"){ saveScrapForm(); S.sform.paste=!S.sform.paste; render(); }
+  else if(act==="sPasteApply"){ var rows=parsePaste(val("sf-paste")); saveScrapForm(); if(!rows.length){ var pm=$("sf-paste-msg"); if(pm) pm.textContent="沒有讀到資料，請確認是從 Excel 整列複製。"; return; }
+    var its=S.sform.items.filter(function(x){ return x.name||x.code; }); S.sform.items=its.concat(rows); S.sform.paste=false; render(); }
+  else if(act==="sCancelEdit"){ S.sform=blankScrap(); S.stab="list"; delete PADS["sf-sig"]; delete S.sigChange.sf; render(); }
+  else if(act==="sEdit"){ var r1=scrapById(S.sdetail); S.sform={editId:r1.id, ver:r1.ver, by:r1.by, baseDate:r1.baseDate, baseText:r1.baseText, items:r1.items.map(function(x){ return {kind:x.kind,code:x.code,name:x.name,qty:String(x.qty),cost:String(x.cost),reason:x.reason,imei:x.imei||""}; }), explain:r1.explain, paste:false};
+    delete S.sigChange.sf; delete PADS["sf-sig"]; S.sdetail=null; S.stab="new"; render(); window.scrollTo(0,0); }
+  else if(act==="sSubmit"){
+    if(S.sbusy) return; saveScrapForm(); var f=S.sform, miss=[];
+    if(!f.by) miss.push("承辦人"); if(!f.baseDate) miss.push("盤點基準日");
+    var items=f.items.filter(function(x){ return x.name||x.code||x.cost; });
+    if(!items.length) miss.push("報廢明細");
+    items.forEach(function(x,k){ var bad=[]; if(!x.name) bad.push("商品名稱"); if(x.kind!=="展示機" && !(Number(x.qty)>0)) bad.push("數量"); if(x.cost===""||isNaN(Number(String(x.cost).replace(/,/g,"")))) bad.push("單位成本"); if(!x.reason) bad.push("報廢原因"); if(x.kind==="展示機"&&!x.imei) bad.push("IMEI"); if(bad.length) miss.push("第 "+(f.items.indexOf(x)+1)+" 項的"+bad.join("、")); });
+    if(miss.length) return sMsg("sf-msg","還沒填："+miss.join("；"));
+    var sp=sigPayload("sf", f.by); if(sp.err) return sMsg("sf-msg", sp.err);
+    var req={baseDate:f.baseDate, baseText:f.baseText||"批發店點庫存", explain:f.explain, items:items.map(function(x){ return {kind:x.kind,code:x.code,name:x.name,qty:x.kind==="展示機"?1:Math.round(Number(String(x.qty).replace(/,/g,""))),cost:Math.round(Number(String(x.cost).replace(/,/g,""))),reason:x.reason,imei:x.imei}; })};
+    S.sbusy=true; S.lastBy=f.by; keep(); render();
+    (f.editId? api("scrapResubmit",{code:S.code, me:f.by, id:f.editId, ver:f.ver, req:req, sigp:sp.p}) : api("scrapSubmit",{code:S.code, me:f.by, req:req, sigp:sp.p}))
+      .then(function(j){ S.sbusy=false; sigDone("sf", f.by, j.req.bySig); supsert(j.req); S.sform=blankScrap(); S.stab="list"; S.sdetail=j.req.id; S.msg=""; render(); window.scrollTo(0,0); },
+        function(e){ sFail(e,"sf-msg"); });
+  }
+  else if(act==="sWithdraw"){ S.sact="withdraw"; render(); }
+  else if(act==="sActNone"){ S.sact=null; render(); }
+  else if(act==="sWithdrawYes"){ var r0=scrapById(S.sdetail); api("scrapWithdraw",{code:S.code, me:r0.by, id:r0.id}).then(function(j){ supsert(j.req); S.sact=null; render(); }, function(e){ sFail(e); }); }
+  else if(act==="sWriteOff"){ var r2=scrapById(S.sdetail), wb=val("wo-by"); if(!wb) return sMsg("wo-msg","請選沖銷人。"); if(S.sbusy) return;
+    var ps=sigPayload("wo", wb); if(ps.err) return sMsg("wo-msg", ps.err);
+    var wd=val("wo-date")||today(), wn=val("wo-note"); S.sbusy=true; S.lastBy=wb; keep(); render();
+    api("scrapWriteOff",{code:S.code, me:wb, id:r2.id, date:wd, note:wn, sigp:ps.p}).then(function(j){ S.sbusy=false; sigDone("wo", wb, j.req.woSig); supsert(j.req); render(); }, function(e){ sFail(e,"wo-msg"); }); }
+  else if(act==="sApprove"){ var r3=scrapById(S.sdetail); if(S.sbusy) return; var note=val("sap-note"); S.sbusy="approve"; render();
+    api("gmScrapApprove",{pin:S.pin, id:r3.id, ver:r3.ver, note:note}).then(function(j){ S.sbusy=false; supsert(j.req); render(); }, function(e){ sFail(e); }); }
+  else if(act==="sReject"){ var r4=scrapById(S.sdetail), why=val("srj-reason"); if(!why) return sMsg("srj-msg", ERR.reason); if(S.sbusy) return; S.sbusy="reject"; render();
+    api("gmScrapReject",{pin:S.pin, id:r4.id, ver:r4.ver, reason:why}).then(function(j){ S.sbusy=false; supsert(j.req); render(); }, function(e){ sFail(e); }); }
+  else if(act==="sPrint"){ document.documentElement.classList.add("printing"); try{ window.print(); }catch(e){} setTimeout(function(){ document.documentElement.classList.remove("printing"); }, 800); }
+});
+/* 換承辦人／沖銷人時，重新顯示那個人留存的簽名 */
+document.addEventListener("change",function(ev){
+  var id=ev.target&&ev.target.id;
+  if(id==="sf-by"){ saveScrapForm(); delete S.sigChange.sf; delete PADS["sf-sig"]; render(); }
+  else if(id==="wo-by"){ var d=val("wo-date"), n=val("wo-note"); S.woBy=ev.target.value; delete S.sigChange.wo; delete PADS["wo-sig"]; render(); if($("wo-date")&&d) $("wo-date").value=d; if($("wo-note")) $("wo-note").value=n; }
+});
 
 /* 啟動 */
 function startApply(){
