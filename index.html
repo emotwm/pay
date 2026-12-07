@@ -208,6 +208,8 @@ textarea{min-height:84px;resize:vertical}
 .modsw button i{font-style:normal;font-size:12px;font-weight:700;background:var(--seal);color:#fff;border-radius:999px;padding:1px 8px;min-width:22px}
 .modsw #mod-scrap[aria-pressed="false"]{border-left:4px solid #A0612F}
 .modsw #mod-pay[aria-pressed="false"]{border-left:4px solid #2E3F94}
+.pinhint{margin:0;font-size:15px;color:var(--ink);background:var(--warn-soft);border-radius:8px;padding:8px 12px}
+.pinhint b{color:var(--warn)}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
 .pastebox{background:var(--surface-2);border:1px dashed var(--accent);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
 .items{display:flex;flex-direction:column;gap:12px}
@@ -388,6 +390,7 @@ var Local={
     r.status="approved"; r.approvedAt=Date.now(); r.approveNote=d.note||""; r.sigVer=db.sigVer; r.ver++; r.log.push({t:r.approvedAt, who:"老闆", what:"核准"}); lsave(); return {req:strip(r)}; },
   gmReject:function(d){ var db=ldb(); if(d.pin!==db.pin) lerr("pin"); var r=find(db,d.id); if(r.status!=="pending") lerr("state"); if(r.ver!==d.ver) lerr("ver"); if(!d.reason) lerr("reason");
     r.status="rejected"; r.rejectedAt=Date.now(); r.rejectReason=d.reason; r.ver++; r.log.push({t:r.rejectedAt, who:"老闆", what:"退回"}); lsave(); return {req:strip(r)}; },
+  gmHint:function(d){ return {len:String(ldb().pin).length}; },
   gmPin:function(d){ var db=ldb(); if(d.pin!==db.pin) lerr("pin"); if(!/^\d{4,8}$/.test(d.newPin||"")) lerr("pinfmt"); db.pin=d.newPin; lsave(); return {}; }
 };
 function find(db,id){ for(var i=0;i<db.reqs.length;i++) if(db.reqs[i].id===id) return db.reqs[i]; lerr("gone"); }
@@ -616,7 +619,9 @@ function bossView(){
   return h+'<div class="list">'+rows.map(card).join("")+'</div>';
 }
 function bossLogin(){
+  if(S.pinLen==null){ S.pinLen=0; api("gmHint",{}).then(function(j){ S.pinLen=Number(j.len)||0; var e=document.getElementById("pin-hint"); if(e) e.innerHTML=S.pinLen>0?'提示：密碼是 <b>'+S.pinLen+' 位數字</b>':'提示：密碼是 4 到 8 位數字'; }, function(){}); }
   return '<div class="narrow"><section class="panel"><div class="eyebrow">老闆審核</div><h1>輸入審核密碼</h1><p class="muted small" style="margin:0">密碼只有老闆知道。輸入後可以看到所有等核准的請款單。</p>'+
+    '<p class="pinhint" id="pin-hint">'+(S.pinLen>0?'提示：密碼是 <b>'+S.pinLen+' 位數字</b>':'提示：密碼是 4 到 8 位數字')+'</p>'+
     '<label class="f" for="gm-pin">審核密碼<input type="password" inputmode="numeric" autocomplete="off" id="gm-pin"></label>'+
     (S.msg?'<div class="err">'+esc(S.msg)+'</div>':'')+
     '<button type="button" class="btn" id="btn-gm" data-act="gmLogin">'+(S.busy?'<span class="spin"></span> 核對中…':'進入審核')+'</button></section></div>';
@@ -872,7 +877,7 @@ document.addEventListener("click",function(ev){
   else if(act==="pinChange"){ var a=val("pin-new"), b=val("pin-new2"), m=$("pin-msg");
     function say(s,ok){ m.hidden=false; m.className=ok?"okmsg":"err"; m.textContent=s; }
     if(!/^\d{4,8}$/.test(a)) return say("密碼請輸入 4 到 8 位數字。"); if(a!==b) return say("兩次輸入的不一樣。");
-    api("gmPin",{pin:S.pin, newPin:a}).then(function(){ S.pin=a; $("pin-new").value=""; $("pin-new2").value=""; say("密碼已更換，下次用新密碼進入。",true); }, function(e){ say(errText(e)); }); }
+    api("gmPin",{pin:S.pin, newPin:a}).then(function(){ S.pin=a; S.pinLen=a.length; $("pin-new").value=""; $("pin-new2").value=""; say("密碼已更換，下次用新密碼進入。",true); }, function(e){ say(errText(e)); }); }
   else if(act==="approve"){ var r3=reqById(S.detail); if(S.busy) return; S.busy="approve"; var note=val("ap-note"); render();
     api("gmApprove",{pin:S.pin, id:r3.id, ver:r3.ver, note:note}).then(function(j){ S.busy=false; upsert(j.req); render(); }, function(e){ S.busy=false; failReload(e); }); }
   else if(act==="reject"){ var r4=reqById(S.detail), why=val("rj-reason"); if(!why){ var rm=$("rj-msg"); rm.hidden=false; rm.textContent=ERR.reason; return; } if(S.busy) return; S.busy="reject"; render();
