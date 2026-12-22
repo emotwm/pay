@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>倚盟總部簽核</title>
+<title>倚盟總部簽核</title><meta name="color-scheme" content="light"><script>document.documentElement.setAttribute("data-theme","light");</script>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -381,6 +381,106 @@ textarea{min-height:84px;resize:vertical}
 .srow .btn{margin:0 0 4px;flex:none}
 .rolebox .link+.link{margin-left:-2px}
 .rbtn{font:inherit;font-size:15px;border:0;width:100%;text-align:left;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.rbtn b{white-space:nowrap}
+
+/* ===== 色彩與層次 ===== */
+body{background:radial-gradient(1200px 380px at 50% -120px,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%),var(--bg)}
+.hello{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-radius:16px;padding:20px 22px;color:#fff;
+  background:linear-gradient(120deg,#2B3B8F 0%,#3F51B0 55%,#5A6BC6 100%);box-shadow:0 10px 24px rgba(31,42,107,.22)}
+.hello.scrap{background:linear-gradient(120deg,#7A4A22 0%,#9A6232 55%,#B8834F 100%);box-shadow:0 10px 24px rgba(110,64,26,.22)}
+.hello .hl{display:flex;flex-direction:column;gap:2px;position:relative;z-index:1;min-width:0}
+.hello .hi{font-size:14px;opacity:.85}
+.hello b{font-family:var(--display);font-size:26px;letter-spacing:.06em}
+.hello .hs{font-size:14px;opacity:.92}
+.hello .deco{position:absolute;right:-6px;bottom:-34px;font-family:var(--display);font-weight:900;font-size:150px;line-height:1;color:rgba(255,255,255,.08);pointer-events:none}
+.btn.gold{position:relative;z-index:1;background:linear-gradient(180deg,#F0C766,#D4A23A);color:#2A2210;box-shadow:0 4px 0 #A87C22,0 6px 14px rgba(0,0,0,.18);min-height:48px;padding:10px 22px;font-size:16px;margin:0 0 4px}
+.btn.gold:active:not(:disabled){box-shadow:0 1px 0 #A87C22}
+.tile{background:color-mix(in srgb,var(--tc) 8%,var(--surface));border-color:color-mix(in srgb,var(--tc) 22%,var(--line));overflow:hidden}
+.tile b{color:var(--tc)}
+.tile .tl{color:var(--ink);font-weight:600}.tile .tl::before{display:none}
+.tile .ti{position:absolute;right:10px;top:10px;width:26px;height:26px;fill:none;stroke:var(--tc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.tile[aria-pressed="true"]{background:color-mix(in srgb,var(--tc) 16%,var(--surface))}
+.card{border-left:5px solid var(--line)}
+.card.st-pending{border-left-color:var(--warn)}.card.st-approved{border-left-color:var(--info)}.card.st-paid{border-left-color:var(--ok)}
+.card.st-rejected{border-left-color:var(--seal)}.card.st-withdrawn{border-left-color:var(--muted)}
+.qwrap .card{border-left:0}.qwrap{border-left:5px solid var(--warn)}
+.cat{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 7px;margin-right:2px;background:var(--cc-bg,var(--surface-2));color:var(--cc,var(--muted))}
+.cat.c1{--cc:#2E5AA8;--cc-bg:#E4ECFA}.cat.c2{--cc:#8A5A00;--cc-bg:#FAEDCB}.cat.c3{--cc:#1D7350;--cc-bg:#DCF0E5}.cat.c4{--cc:#A23C7A;--cc-bg:#F7E3EF}
+.cat.c5{--cc:#5B3FA8;--cc-bg:#EDE6FA}.cat.c6{--cc:#B4502A;--cc-bg:#FBE7DE}.cat.c7{--cc:#4A5568;--cc-bg:#ECEEF2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cat{background:color-mix(in srgb,var(--cc) 30%,#000);color:#fff}}
+:root[data-theme="dark"] .cat{background:color-mix(in srgb,var(--cc) 30%,#000);color:#fff}
+
+/* ===== 收斂：只留重點色 ===== */
+body{background:var(--bg)}
+.hello{background:var(--band);box-shadow:0 6px 16px rgba(31,42,107,.14);padding:18px 20px}
+.hello.scrap{background:#6E4626;box-shadow:0 6px 16px rgba(110,64,26,.14)}
+.hello .deco{display:none}
+.hello b{font-size:22px}
+.tile{background:var(--surface);border-color:var(--line)}
+.tile b{color:var(--ink)}
+.tile .tl{font-weight:500;color:var(--muted)}
+.tile .ti{width:22px;height:22px;opacity:.9}
+.tile[aria-pressed="true"]{background:color-mix(in srgb,var(--tc) 6%,var(--surface))}
+.card{border-left-width:3px}
+.qwrap{border-left-width:3px}
+.cat,.cat.c1,.cat.c2,.cat.c3,.cat.c4,.cat.c5,.cat.c6,.cat.c7{--cc:var(--muted);--cc-bg:var(--surface-2);background:var(--surface-2);color:var(--muted);font-weight:500}
+
+/* ===== 同色系深淺：藍（請款）／咖啡（報廢） ===== */
+:root{--b900:#1B2563;--b700:#2E3F94;--b500:#5468C4;--b300:#A9B5E6;--b100:#DDE3F7;--b50:#F0F3FC}
+:root.mod-scrap{--b900:#3E2414;--b700:#7A4A22;--b500:#B07A45;--b300:#DDBF9F;--b100:#F1E2D2;--b50:#FAF4EC}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--b900:#0E1433;--b700:#2A3A8C;--b500:#7487E6;--b300:#4A5BA8;--b100:#222B57;--b50:#181E3B}
+  :root.mod-scrap:not([data-theme="light"]){--b900:#24150B;--b700:#6E4220;--b500:#D29A63;--b300:#7A5534;--b100:#3A2819;--b50:#2A1D13}
+}
+:root[data-theme="dark"]{--b900:#0E1433;--b700:#2A3A8C;--b500:#7487E6;--b300:#4A5BA8;--b100:#222B57;--b50:#181E3B}
+:root.mod-scrap[data-theme="dark"]{--b900:#24150B;--b700:#6E4220;--b500:#D29A63;--b300:#7A5534;--b100:#3A2819;--b50:#2A1D13}
+body{background:var(--b50)}
+.top{background:var(--b900)}
+.hello,.hello.scrap{background:var(--b700);box-shadow:0 6px 16px color-mix(in srgb,var(--b900) 25%,transparent)}
+.modsw{background:var(--b100);border-color:var(--b100)}
+.modsw button{color:var(--b700)}
+.modsw button[aria-pressed="true"]{background:var(--surface);color:var(--b900)}
+.tile{background:var(--surface);border-color:var(--b100)}
+.tile b{color:var(--b900)}
+.tile .tl{color:var(--b700)}
+.tile .ti{stroke:var(--b500)}
+.tile[aria-pressed="true"]{background:var(--b700);border-color:var(--b700);box-shadow:var(--lift)}
+.tile[aria-pressed="true"] b,.tile[aria-pressed="true"] .tl,.tile[aria-pressed="true"] .ts,.tile[aria-pressed="true"] b small{color:#fff}
+.tile[aria-pressed="true"] .ti{stroke:#fff}
+.card{border-color:var(--b100);border-left-color:var(--b300)}
+.card.st-pending{border-left-color:var(--b500)}.card.st-approved{border-left-color:var(--b700)}.card.st-paid{border-left-color:var(--b300)}
+.card.st-rejected{border-left-color:var(--seal)}.card.st-withdrawn{border-left-color:var(--b100)}
+.qwrap{border-color:var(--b100);border-left-color:var(--b500)}
+.srow input,#q{background:var(--surface);border-color:var(--b100)}
+.cat,.cat.c1,.cat.c2,.cat.c3,.cat.c4,.cat.c5,.cat.c6,.cat.c7{background:var(--b50);color:var(--b700)}
+.fnote .link{color:var(--b700)}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile b,:root:not([data-theme="light"]) .modsw button[aria-pressed="true"]{color:var(--ink)} :root:not([data-theme="light"]) .tile .tl,:root:not([data-theme="light"]) .modsw button,:root:not([data-theme="light"]) .cat,:root:not([data-theme="light"]) .cat.c1,:root:not([data-theme="light"]) .cat.c2,:root:not([data-theme="light"]) .cat.c3,:root:not([data-theme="light"]) .cat.c4,:root:not([data-theme="light"]) .cat.c5,:root:not([data-theme="light"]) .cat.c6,:root:not([data-theme="light"]) .cat.c7,:root:not([data-theme="light"]) .fnote .link{color:var(--b500)} :root:not([data-theme="light"]) .modsw button[aria-pressed="true"]{background:var(--b700);color:#fff}}
+:root[data-theme="dark"] .tile b,:root[data-theme="dark"] .modsw button[aria-pressed="true"]{color:var(--ink)} :root[data-theme="dark"] .tile .tl,:root[data-theme="dark"] .modsw button,:root[data-theme="dark"] .cat,:root[data-theme="dark"] .cat.c1,:root[data-theme="dark"] .cat.c2,:root[data-theme="dark"] .cat.c3,:root[data-theme="dark"] .cat.c4,:root[data-theme="dark"] .cat.c5,:root[data-theme="dark"] .cat.c6,:root[data-theme="dark"] .cat.c7,:root[data-theme="dark"] .fnote .link{color:var(--b500)} :root[data-theme="dark"] .modsw button[aria-pressed="true"]{background:var(--b700);color:#fff}
+
+/* ===== 舒服版：少一點大塊深色、留白多一點、陰影和邊框柔一點 ===== */
+:root{--b900:#26346F;--b700:#3A4C9C;--b500:#6577C9;--b300:#B3BDE6;--b100:#E3E8F8;--b50:#F5F7FC;--lift:0 1px 2px rgba(30,40,90,.05),0 4px 14px rgba(30,40,90,.06)}
+:root.mod-scrap{--b900:#4A2E1A;--b700:#86572E;--b500:#B98A5C;--b300:#E2C8AE;--b100:#F4E9DD;--b50:#FBF7F2}
+body{background:var(--b50);line-height:1.7}
+.app{gap:18px}
+.top{background:var(--b900);border-bottom-width:3px;border-radius:14px;padding:14px 18px}
+.hello,.hello.scrap{background:var(--b100);color:var(--b900);box-shadow:none;border:1px solid color-mix(in srgb,var(--b300) 60%,transparent);border-radius:16px;padding:18px 20px}
+.hello .hi,.hello .hs{opacity:1;color:var(--b700)}
+.hello b{color:var(--b900)}
+.btn.gold{background:linear-gradient(180deg,#F3CF7A,#DDAE48);box-shadow:0 3px 0 #B98C30,0 4px 10px rgba(120,90,20,.15)}
+.btn.gold:active:not(:disabled){box-shadow:0 1px 0 #B98C30}
+.tile{border-color:var(--b100);border-radius:14px;padding:14px 16px;box-shadow:var(--lift)}
+.tile b{color:var(--b900)}
+.tile .tl{color:var(--b700)}
+.tile[aria-pressed="true"]{background:var(--b100);border-color:var(--b500);box-shadow:0 0 0 1px var(--b500) inset,var(--lift)}
+.tile[aria-pressed="true"] b{color:var(--b900)}.tile[aria-pressed="true"] .tl,.tile[aria-pressed="true"] .ts,.tile[aria-pressed="true"] b small{color:var(--b700)}
+.tile[aria-pressed="true"] .ti{stroke:var(--b700)}
+.card{border-radius:14px;box-shadow:var(--lift);padding:16px 18px}
+.card .m{color:var(--muted);line-height:1.65}
+.modsw{background:var(--b100);border:0;border-radius:14px}
+.btn.quiet{box-shadow:0 0 0 1.5px var(--b300) inset,0 2px 0 var(--b100)}
+.btn.quiet:active:not(:disabled){box-shadow:0 0 0 1.5px var(--b300) inset}
+.note{border-radius:12px}
+.reject{border-radius:12px}
 </style>
 </head>
 <body>
@@ -581,7 +681,7 @@ function listView(){
   if(S.loading && !S.loaded) return '<div class="empty"><span class="spin"></span> 讀取中…</div>';
   var c={pending:0, approved:0, paid:0, rejected:0}, toPay=0;
   S.reqs.forEach(function(r){ var k=r.status==="withdrawn"?"rejected":r.status; if(c[k]!=null) c[k]++; if(r.status==="approved") toPay+=r.amount; });
-  var h=listHead("請款單","共 "+S.reqs.length+" 張","tab-new","tab","new","新增請款單");
+  var h=listHead("請款單",(c.pending?c.pending+" 張等老闆核准":"目前沒有等核准的")+(c.approved?"・"+c.approved+" 張待付款 "+money(toPay):""),"tab-new","tab","new","新增請款單");
   h+=statTiles([["pending","等老闆核准",c.pending,"","warn"],["approved","待付款",c.approved,toPay?money(toPay):"","info"],["paid","已付款",c.paid,"","ok"],["rejected","退回／撤回",c.rejected,"","seal"]], S.filter, "filter");
   h+='<div class="srow"><input type="search" id="q" placeholder="搜尋單號、廠商、用途、門市" value="'+esc(S.q)+'" aria-label="搜尋">'+
     '<button type="button" class="btn quiet sm" id="btn-reload" data-act="reload">'+(S.loading?'<span class="spin"></span>':'重新整理')+'</button></div>';
@@ -591,10 +691,10 @@ function listView(){
 }
 function card(r){
   var st=ST[r.status]||["",""];
-  return '<button type="button" class="card" data-act="open" data-id="'+esc(r.id)+'">'+
+  return '<button type="button" class="card st-'+esc(r.status)+'" data-act="open" data-id="'+esc(r.id)+'">'+
     '<span class="t">'+(r.urgent&&(r.status==="pending"||r.status==="approved")?'<span class="urgent">急</span>':'')+esc(r.payee)+(r.demo?' <span class="demo">範例</span>':'')+'</span>'+
     '<span class="a">'+money(r.amount)+'</span>'+
-    '<span class="m">'+esc(r.no)+'・'+esc(r.cat)+(r.unit?'・'+esc(r.unit):'')+'・'+esc(r.by)+' 送出 '+fmt(r.at)+'<br>'+esc(r.purpose)+'</span>'+
+    '<span class="m"><span class="cat c'+(CATS.indexOf(r.cat)+1)+'">'+esc(r.cat)+'</span> '+esc(r.no)+(r.unit?'・'+esc(r.unit):'')+'・'+esc(r.by)+' 送出 '+fmt(r.at)+'<br>'+esc(r.purpose)+'</span>'+
     '<span class="s"><span class="pill '+st[1]+'">'+st[0]+'</span></span>'+(S.view==="boss"&&r.status==="pending"?'<span class="go-tag">點我審核 ›</span>':'')+'</button>';
 }
 function formView(){
@@ -797,14 +897,16 @@ document.addEventListener("click",function(ev){
 function topRow(btn){ return btn?'<div class="toprow">'+btn+'</div>':''; }
 /* 清單上方：標題＋新增按鈕；狀態格子（點了就只看那一種） */
 function listHead(title, sub, btnId, act, v, label){
-  return '<div class="lhead"><div><h2>'+title+'</h2>'+(sub?'<span class="small muted">'+sub+'</span>':'')+'</div>'+
-    '<button type="button" class="btn" id="'+btnId+'" data-act="'+act+'" data-v="'+v+'">＋ '+label+'</button></div>';
+  var hr=new Date().getHours(), hi=hr<11?"早安":hr<18?"午安":"晚安", who=S.lastBy?S.lastBy.slice(-2):"";
+  return '<section class="hello'+(act==="sTab"?' scrap':'')+'"><div class="hl"><span class="hi">'+hi+(who?'，'+esc(who):'')+'</span><b>'+title+'</b><span class="hs">'+sub+'</span></div>'+
+    '<button type="button" class="btn gold" id="'+btnId+'" data-act="'+act+'" data-v="'+v+'">＋ '+label+'</button><span class="deco" aria-hidden="true">'+(act==="sTab"?"廢":"款")+'</span></section>';
 }
+var TILE_IC={warn:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/>',info:'<rect x="3.5" y="6.5" width="17" height="12" rx="2"/><path d="M3.5 10.5h17M7 15h3"/>',ok:'<circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/>',seal:'<path d="M9 7 5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-2"/>'};
 function statTiles(defs, cur, act){
   var h='<div class="tiles" role="group" aria-label="依狀態篩選">';
   defs.forEach(function(d){ var on=cur===d[0];
     h+='<button type="button" class="tile t-'+d[4]+'" id="'+(act==="filter"?'ft-':'sft-')+d[0]+'" data-act="'+act+'" data-v="'+(on?'all':d[0])+'" aria-pressed="'+on+'">'+
-      '<span class="tl">'+d[1]+'</span><b>'+d[2]+'<small> 張</small></b>'+(d[3]?'<span class="ts">'+d[3]+'</span>':'')+'</button>'; });
+      '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">'+TILE_IC[d[4]]+'</svg><span class="tl">'+d[1]+'</span><b>'+d[2]+'<small> 張</small></b>'+(d[3]?'<span class="ts">'+d[3]+'</span>':'')+'</button>'; });
   h+='</div>';
   if(cur!=="all"){ var nm=""; defs.forEach(function(d){ if(d[0]===cur) nm=d[1]; });
     h+='<div class="fnote">只顯示「'+nm+'」　<button type="button" class="link" data-act="'+act+'" data-v="all" id="'+(act==="filter"?'ft-':'sft-')+'all">看全部 ›</button></div>'; }
@@ -1360,7 +1462,7 @@ function modSwitch(){
 function scard(r){
   var st=SST[r.status]||["",""], t=sTotals(r.items), kinds=sKindTitle(r.items).replace("申請單","");
   var names=(r.items||[]).slice(0,3).map(function(it){ return it.name; }).join("、")+((r.items||[]).length>3?" 等":"");
-  return '<button type="button" class="card" data-act="sOpen" data-id="'+esc(r.id)+'">'+
+  return '<button type="button" class="card st-'+esc(r.status==="done"?"paid":r.status)+'" data-act="sOpen" data-id="'+esc(r.id)+'">'+
     '<span class="t">'+esc(kinds)+'・'+t.n+' 項 '+t.qty+' 件'+(r.demo?' <span class="demo">範例</span>':'')+'</span>'+
     '<span class="a">'+money(t.cost)+'</span>'+
     '<span class="m">'+esc(r.no)+'・'+esc(r.by)+' 送出 '+fmt(r.at)+'<br>'+esc(names)+'</span>'+
@@ -1376,7 +1478,7 @@ function scrapApplyView(){
   var rej=S.scraps.filter(function(r){ return r.status==="rejected"; }).length;
   if(rej) h+='<button type="button" class="reject rbtn" data-act="sFilter" data-v="rejected">有 '+rej+' 張報廢單被老闆退回，要修改後重新送出 <b>點這裡看 ›</b></button>';
   var c={pending:0,approved:0,done:0,rejected:0}, cost=0; S.scraps.forEach(function(r){ var k=r.status==="withdrawn"?"rejected":r.status; if(c[k]!=null) c[k]++; if(r.status==="approved") cost+=sTotals(r.items).cost; });
-  h=listHead("報廢申請","共 "+S.scraps.length+" 張","stab-new","sTab","new","新增報廢申請")+h;
+  h=listHead("報廢申請",(c.pending?c.pending+" 張等老闆核准":"目前沒有等核准的")+(c.approved?"・"+c.approved+" 張待大禾沖銷":""),"stab-new","sTab","new","新增報廢申請")+h;
   h+=statTiles([["pending","等老闆核准",c.pending,"","warn"],["approved","待大禾沖銷",c.approved,cost?money(cost):"","info"],["done","已沖銷",c.done,"","ok"],["rejected","退回／撤回",c.rejected,"","seal"]], S.sfilter, "sFilter");
   h+='<div class="srow end"><button type="button" class="btn quiet sm" data-act="reload">'+(S.loading?'<span class="spin"></span>':'重新整理')+'</button></div>';
   var rows=S.scraps.filter(function(r){ var f=S.sfilter; if(f==="all") return true; if(f==="rejected") return r.status==="rejected"||r.status==="withdrawn"; return r.status===f; });
