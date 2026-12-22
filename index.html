@@ -361,6 +361,26 @@ textarea{min-height:84px;resize:vertical}
 .pickcard.boss{background:linear-gradient(180deg,#36A06F,var(--go));box-shadow:0 5px 0 var(--go-dark),0 8px 18px rgba(20,85,54,.25)}
 .pickcard.staff{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent));box-shadow:0 5px 0 var(--accent-dark),0 8px 18px rgba(20,25,51,.2)}
 .pickcard:active{transform:translateY(4px)}.pickcard.boss:active{box-shadow:0 1px 0 var(--go-dark)}.pickcard.staff:active{box-shadow:0 1px 0 var(--accent-dark)}
+
+/* 清單上方：標題＋新增按鈕、狀態格子 */
+.lhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lhead h2{font-size:22px;margin:0}.lhead .small{display:block;margin-top:2px}
+.lhead .btn{min-height:46px;padding:10px 20px;font-size:16px;margin:0 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{font:inherit;text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:var(--ink);box-shadow:var(--lift);transition:transform 120ms var(--ease-out);position:relative;min-width:0}
+.tile:active{transform:scale(.98)}
+.tile .tl{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.tile .tl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc);flex:none}
+.tile b{font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.tile b small{font-size:14px;font-weight:500;color:var(--muted)}
+.tile .ts{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tile.t-warn{--tc:var(--warn)}.tile.t-info{--tc:var(--info)}.tile.t-ok{--tc:var(--ok)}.tile.t-seal{--tc:var(--seal)}
+.tile[aria-pressed="true"]{border-color:var(--tc);box-shadow:0 0 0 2px var(--tc) inset,var(--lift);background:color-mix(in srgb,var(--tc) 7%,var(--surface))}
+.fnote{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:-4px}
+.srow{display:flex;gap:10px;align-items:center}.srow input{flex:1 1 auto;min-width:0}.srow.end{justify-content:flex-end}
+.srow .btn{margin:0 0 4px;flex:none}
+.rolebox .link+.link{margin-left:-2px}
+.rbtn{font:inherit;font-size:15px;border:0;width:100%;text-align:left;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.rbtn b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -524,7 +544,7 @@ function upsert(r){ for(var i=0;i<S.reqs.length;i++) if(S.reqs[i].id===r.id){ S.
 /* ===== 畫面 ===== */
 function render(){
   var h='<header class="top"><div class="brand"><b>倚盟總部簽核</b><span>請款・報廢・老闆線上核准</span></div>'+
-    (S.pick?'':'<div class="rolebox"><span class="role">'+(S.view==="boss"?'老闆審核':'總部同仁')+'</span><button type="button" class="link" id="repick" data-act="repick">換身分</button></div>')+'</header>';
+    (S.pick?'':'<div class="rolebox"><span class="role">'+(S.view==="boss"?'老闆審核':'總部同仁')+'</span><button type="button" class="link" id="repick" data-act="repick">換身分</button>'+(LIVE&&S.view!=="boss"&&S.code?'<button type="button" class="link" data-act="logout">登出</button>':'')+'</div>')+'</header>';
   if(!LIVE) h+='<div class="note">樣板模式：資料只存在這台裝置，列表裡標「範例」的是示範資料。老闆審核密碼是 1234。正式上線後會改連公司的試算表。</div>';
   h+= S.pick ? pickView() : (S.view==="boss" ? bossView() : applyView());
   $("app").innerHTML=h;
@@ -534,11 +554,11 @@ function applyView(){
   if(LIVE && (!S.code || !S.names.length)) return loginView();
   if(S.mod==="scrap") return modSwitch()+scrapApplyView();
   var pend=S.reqs.filter(function(r){return r.status==="pending";}).length, rej=S.reqs.filter(function(r){return r.status==="rejected";}).length;
-  var h=modSwitch()+topRow(S.detail?"":(S.tab==="new"?'<button type="button" class="btn quiet" id="tab-list" data-act="tab" data-v="list">← 回請款單列表</button>':'<button type="button" class="btn go big" id="tab-new" data-act="tab" data-v="new">＋ 新增請款單</button>'));
+  var h=modSwitch()+topRow((!S.detail&&S.tab==="new")?'<button type="button" class="btn quiet" id="tab-list" data-act="tab" data-v="list">← 回請款單列表</button>':'');
   if(S.msg) h+='<div class="err">'+esc(S.msg)+'</div>';
   if(S.detail) return h+detailView(reqById(S.detail), false);
   if(S.tab==="new") return h+formView();
-  if(rej) h+='<div class="reject">有 '+rej+' 張請款單被老闆退回，點開看原因，修改後可以重新送出。</div>';
+  if(rej) h+='<button type="button" class="reject rbtn" data-act="filter" data-v="rejected">有 '+rej+' 張請款單被老闆退回，要修改後重新送出 <b>點這裡看 ›</b></button>';
   return h+listView(pend);
 }
 function loginView(){
@@ -559,13 +579,12 @@ function matches(r){
 }
 function listView(){
   if(S.loading && !S.loaded) return '<div class="empty"><span class="spin"></span> 讀取中…</div>';
-  var counts={pending:0, approved:0}, toPay=0;
-  S.reqs.forEach(function(r){ if(counts[r.status]!=null) counts[r.status]++; if(r.status==="approved") toPay+=r.amount; });
-  var h='<div class="sum"><div><b>'+counts.pending+' 張</b><span>等老闆核准</span></div><div><b>'+counts.approved+' 張</b><span>已核准、還沒付款</span></div><div><b class="num">'+money(toPay)+'</b><span>待付款合計</span></div></div>';
-  var F=[["all","全部"],["pending","等核准"],["approved","待付款"],["paid","已付款"],["rejected","退回／撤回"]];
-  h+='<div class="row"><div class="seg grow" role="group" aria-label="篩選">'+F.map(function(f){ return '<button type="button" id="ft-'+f[0]+'" data-act="filter" data-v="'+f[0]+'" aria-pressed="'+(S.filter===f[0])+'">'+f[1]+'</button>'; }).join("")+'</div>'+
+  var c={pending:0, approved:0, paid:0, rejected:0}, toPay=0;
+  S.reqs.forEach(function(r){ var k=r.status==="withdrawn"?"rejected":r.status; if(c[k]!=null) c[k]++; if(r.status==="approved") toPay+=r.amount; });
+  var h=listHead("請款單","共 "+S.reqs.length+" 張","tab-new","tab","new","新增請款單");
+  h+=statTiles([["pending","等老闆核准",c.pending,"","warn"],["approved","待付款",c.approved,toPay?money(toPay):"","info"],["paid","已付款",c.paid,"","ok"],["rejected","退回／撤回",c.rejected,"","seal"]], S.filter, "filter");
+  h+='<div class="srow"><input type="search" id="q" placeholder="搜尋單號、廠商、用途、門市" value="'+esc(S.q)+'" aria-label="搜尋">'+
     '<button type="button" class="btn quiet sm" id="btn-reload" data-act="reload">'+(S.loading?'<span class="spin"></span>':'重新整理')+'</button></div>';
-  h+='<input type="search" id="q" placeholder="搜尋單號、廠商、用途、門市" value="'+esc(S.q)+'" aria-label="搜尋">';
   var rows=S.reqs.filter(matches);
   if(!rows.length) return h+'<div class="empty">'+(S.reqs.length?'沒有符合的請款單。':'還沒有請款單。按上面「新增請款」送出第一張。')+'</div>';
   return h+'<div class="list">'+rows.map(card).join("")+'</div>';
@@ -775,7 +794,22 @@ document.addEventListener("click",function(ev){
   if(/^(open|sOpen|back|sBack|btab|sBtab|view|sMod|bossOut)$/.test(a)){ S.sheet=null; S.qconfirm=null; }
 }, true);
 /* 總部畫面：單據切換下面只放一顆「新增」或「回列表」 */
-function topRow(btn){ return (btn?'<div class="toprow">'+btn+'</div>':'')+(LIVE?'<div class="who-line"><button type="button" class="link small" data-act="logout">登出</button></div>':''); }
+function topRow(btn){ return btn?'<div class="toprow">'+btn+'</div>':''; }
+/* 清單上方：標題＋新增按鈕；狀態格子（點了就只看那一種） */
+function listHead(title, sub, btnId, act, v, label){
+  return '<div class="lhead"><div><h2>'+title+'</h2>'+(sub?'<span class="small muted">'+sub+'</span>':'')+'</div>'+
+    '<button type="button" class="btn" id="'+btnId+'" data-act="'+act+'" data-v="'+v+'">＋ '+label+'</button></div>';
+}
+function statTiles(defs, cur, act){
+  var h='<div class="tiles" role="group" aria-label="依狀態篩選">';
+  defs.forEach(function(d){ var on=cur===d[0];
+    h+='<button type="button" class="tile t-'+d[4]+'" id="'+(act==="filter"?'ft-':'sft-')+d[0]+'" data-act="'+act+'" data-v="'+(on?'all':d[0])+'" aria-pressed="'+on+'">'+
+      '<span class="tl">'+d[1]+'</span><b>'+d[2]+'<small> 張</small></b>'+(d[3]?'<span class="ts">'+d[3]+'</span>':'')+'</button>'; });
+  h+='</div>';
+  if(cur!=="all"){ var nm=""; defs.forEach(function(d){ if(d[0]===cur) nm=d[1]; });
+    h+='<div class="fnote">只顯示「'+nm+'」　<button type="button" class="link" data-act="'+act+'" data-v="all" id="'+(act==="filter"?'ft-':'sft-')+'all">看全部 ›</button></div>'; }
+  return h;
+}
 /* 打開時先選身分（選過會記住，下次直接進去） */
 function pickView(){
   return '<section class="pick" aria-label="選擇身分"><h1>請問你是？</h1><p class="muted">選一次就會記住，下次打開會直接進去。</p>'+
@@ -1335,17 +1369,16 @@ function scard(r){
 
 /* ---------- 總部：列表 / 填單 / 詳細 ---------- */
 function scrapApplyView(){
-  var h=topRow(S.sdetail?"":(S.stab==="new"?'<button type="button" class="btn quiet" id="stab-list" data-act="sTab" data-v="list">← 回報廢單列表</button>':'<button type="button" class="btn go big" id="stab-new" data-act="sTab" data-v="new">＋ 新增報廢申請</button>'));
+  var h=topRow((!S.sdetail&&S.stab==="new")?'<button type="button" class="btn quiet" id="stab-list" data-act="sTab" data-v="list">← 回報廢單列表</button>':'');
   if(S.msg) h+='<div class="err">'+esc(S.msg)+'</div>';
   if(S.sdetail) return h+scrapDetail(scrapById(S.sdetail), false);
   if(S.stab==="new") return h+scrapForm();
   var rej=S.scraps.filter(function(r){ return r.status==="rejected"; }).length;
-  if(rej) h+='<div class="reject">有 '+rej+' 張報廢單被老闆退回，點開看原因，修改後可以重新送出。</div>';
-  var c={pending:0,approved:0}, cost=0; S.scraps.forEach(function(r){ if(c[r.status]!=null) c[r.status]++; if(r.status==="approved") cost+=sTotals(r.items).cost; });
-  h+='<div class="sum"><div><b>'+c.pending+' 張</b><span>等老闆核准</span></div><div><b>'+c.approved+' 張</b><span>已核准、還沒到大禾沖銷</span></div><div><b class="num">'+money(cost)+'</b><span>待沖銷帳面成本</span></div></div>';
-  var F=[["all","全部"],["pending","等核准"],["approved","待沖銷"],["done","已沖銷"],["rejected","退回／撤回"]];
-  h+='<div class="row"><div class="seg grow" role="group" aria-label="篩選">'+F.map(function(f){ return '<button type="button" id="sft-'+f[0]+'" data-act="sFilter" data-v="'+f[0]+'" aria-pressed="'+(S.sfilter===f[0])+'">'+f[1]+'</button>'; }).join("")+'</div>'+
-    '<button type="button" class="btn quiet sm" data-act="reload">'+(S.loading?'<span class="spin"></span>':'重新整理')+'</button></div>';
+  if(rej) h+='<button type="button" class="reject rbtn" data-act="sFilter" data-v="rejected">有 '+rej+' 張報廢單被老闆退回，要修改後重新送出 <b>點這裡看 ›</b></button>';
+  var c={pending:0,approved:0,done:0,rejected:0}, cost=0; S.scraps.forEach(function(r){ var k=r.status==="withdrawn"?"rejected":r.status; if(c[k]!=null) c[k]++; if(r.status==="approved") cost+=sTotals(r.items).cost; });
+  h=listHead("報廢申請","共 "+S.scraps.length+" 張","stab-new","sTab","new","新增報廢申請")+h;
+  h+=statTiles([["pending","等老闆核准",c.pending,"","warn"],["approved","待大禾沖銷",c.approved,cost?money(cost):"","info"],["done","已沖銷",c.done,"","ok"],["rejected","退回／撤回",c.rejected,"","seal"]], S.sfilter, "sFilter");
+  h+='<div class="srow end"><button type="button" class="btn quiet sm" data-act="reload">'+(S.loading?'<span class="spin"></span>':'重新整理')+'</button></div>';
   var rows=S.scraps.filter(function(r){ var f=S.sfilter; if(f==="all") return true; if(f==="rejected") return r.status==="rejected"||r.status==="withdrawn"; return r.status===f; });
   if(S.loading && !S.loaded) return h+'<div class="empty"><span class="spin"></span> 讀取中…</div>';
   if(!rows.length) return h+'<div class="empty">'+(S.scraps.length?'沒有符合的報廢單。':'還沒有報廢單。按上面「新增報廢申請」送出第一張。')+'</div>';
