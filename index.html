@@ -6,7 +6,70 @@
 <title>倚盟請款簽核</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
-<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ===== 2026/12 介面調整：按鈕立體、老闆一眼知道按哪裡 ===== */
+:root{ --ease-out:cubic-bezier(0.23,1,0.32,1); --go:#1E7A4F; --go-dark:#145536; --accent-dark:#1F2C6E; --seal-dark:#8A231D; --lift:0 1px 2px rgba(20,25,51,.10),0 3px 8px rgba(20,25,51,.08); }
+.btn{position:relative;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff) 0%,var(--accent) 55%);box-shadow:0 4px 0 var(--accent-dark),0 6px 14px rgba(20,25,51,.18);border-radius:12px;transform:translateY(0);transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out);margin-bottom:4px}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--accent-dark),0 2px 6px rgba(20,25,51,.15)}
+.btn.quiet{background:var(--surface);color:var(--accent);box-shadow:0 0 0 1.5px var(--accent) inset,0 4px 0 color-mix(in srgb,var(--accent) 35%,var(--line)),0 6px 12px rgba(20,25,51,.08)}
+.btn.quiet:active:not(:disabled){box-shadow:0 0 0 1.5px var(--accent) inset,0 1px 0 color-mix(in srgb,var(--accent) 35%,var(--line))}
+.btn.danger{background:linear-gradient(180deg,color-mix(in srgb,var(--seal) 80%,#fff) 0%,var(--seal) 55%);color:#fff;box-shadow:0 4px 0 var(--seal-dark),0 6px 14px rgba(120,20,15,.2)}
+.btn.danger:active:not(:disabled){box-shadow:0 1px 0 var(--seal-dark)}
+.btn.dangerq{background:var(--surface);color:var(--seal);box-shadow:0 0 0 1.5px var(--seal) inset,0 4px 0 color-mix(in srgb,var(--seal) 40%,var(--line)),0 6px 12px rgba(20,25,51,.08)}
+.btn.dangerq:active:not(:disabled){box-shadow:0 0 0 1.5px var(--seal) inset,0 1px 0 color-mix(in srgb,var(--seal) 40%,var(--line))}
+.btn.go{background:linear-gradient(180deg,#36A06F 0%,var(--go) 55%);color:#fff;box-shadow:0 4px 0 var(--go-dark),0 6px 14px rgba(20,85,54,.25)}
+.btn.go:active:not(:disabled){box-shadow:0 1px 0 var(--go-dark)}
+.btn.big{font-size:18px;min-height:56px;padding:12px 22px;width:100%}
+.btn:disabled{box-shadow:none}
+.modsw button{box-shadow:var(--lift);transition:transform 120ms var(--ease-out)}
+.modsw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent) inset,var(--lift)}
+.modsw button:active,.card:active,.switch button:active{transform:scale(.98)}
+.tabs{flex-wrap:wrap;border-bottom:0;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px}
+.tabs button{flex:1 1 0;border:0;border-radius:9px;margin:0;padding:10px 8px;font-size:15px;white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--lift)}
+.tabs .who{order:-1;flex-basis:100%;justify-content:flex-end;margin:0 4px 2px;gap:16px}
+.tabs .who button{flex:0 0 auto;padding:4px 0;background:none;box-shadow:none}
+.card{box-shadow:var(--lift);border-radius:12px;transition:transform 120ms var(--ease-out)}
+.card .go-tag{grid-column:1/-1;justify-self:end;display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(180deg,#36A06F,var(--go));box-shadow:0 3px 0 var(--go-dark);border-radius:10px;padding:6px 14px}
+.actbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.actbar .btn{flex:1 1 0;min-height:54px;font-size:17px;margin:0 0 4px}
+.actbar .btn.go{flex:2 1 0}
+.actbar-sp{height:84px}
+.panel.flashy{animation:flashy 1.2s var(--ease-out)}
+@keyframes flashy{0%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+@media (min-width:900px){.actbar{left:50%;right:auto;width:860px;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}}
+/* 「新增」分頁做成明顯的按鈕 */
+.tabs #tab-new[aria-pressed="false"],.tabs #stab-new[aria-pressed="false"]{background:linear-gradient(180deg,#36A06F,var(--go));color:#fff;font-weight:700;box-shadow:0 3px 0 var(--go-dark)}
+.tabs #tab-new[aria-pressed="false"]::before,.tabs #stab-new[aria-pressed="false"]::before{content:"＋ "}
+@media (prefers-reduced-motion:reduce){.btn,.card,.modsw button{transition:none}.panel.flashy{animation:none}}
+
+/* ===== A＋B：清單上直接核准（小額）＋一次一張大畫面＋底部彈出確認 ===== */
+.qwrap{display:flex;flex-direction:column;gap:0;border-radius:12px;box-shadow:var(--lift);background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.qwrap .card{box-shadow:none;border:0;border-radius:0}
+.qwrap .card .go-tag{display:none}
+.qacts{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}
+.qacts .btn{flex:1 1 0;min-height:46px;font-size:16px;margin:0 0 4px}
+.qacts .btn.go{flex:2 1 0}
+.qacts .hint{flex-basis:100%;font-size:13px;color:var(--muted);text-align:center;margin-top:-2px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--lift);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.hero .step{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.hero .dots{display:flex;gap:5px}.hero .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.hero .dots i.on{background:var(--accent)}
+.hero .who{font-size:16px;font-weight:700;text-align:center}
+.hero .amt{font-size:38px;font-weight:800;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.hero .why{text-align:center;color:var(--ink);font-size:16px}
+.hero dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:4px 0 0;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.hero dt{color:var(--muted)} .hero dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.hero .more{text-align:center;font-size:13px;color:var(--muted)}
+.sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(10,14,30,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;background:var(--surface);border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;max-height:88vh;overflow:auto;animation:sheetin 260ms var(--ease-out)}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);align-self:center}
+.sheet h2{text-align:center;font-size:20px}
+.sheet .sum2{text-align:center;color:var(--muted);font-size:15px}.sheet .sum2 b{display:block;color:var(--ink);font-size:30px;font-variant-numeric:tabular-nums}
+.sheet .btn{margin:0 0 4px}
+@keyframes sheetin{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+
+</style>
 <style>
 /* 版面：請款系統自己的「帳簿藍」配色與原本的明體標題，刻意跟公告簽收系統（綠色）分開。手機優先單欄：上方切換「申請人／老闆審核」，
    下方是請款單列表；點開一張就是一張「請款單」紙本樣式，底部三格：申請人・核准・付款。
@@ -274,6 +337,30 @@ textarea{min-height:84px;resize:vertical}
   html.mod-scrap .sp{position:absolute;left:0;top:0;width:100%;min-width:0;max-width:none;border:0;box-shadow:none;padding:0;margin:0}
   html.mod-scrap .sp-wrap{overflow:visible}
 }
+/* 單據切換：做成一條灰色軌道的開關，跟下面的綠色按鈕分得出來 */
+.modsw{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.modsw button{border:0;border-radius:10px;background:transparent;box-shadow:none;min-height:44px;color:var(--muted)}
+.modsw button b{font-family:var(--body);font-size:16px;letter-spacing:0;font-weight:700}
+.modsw button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--lift)}
+.modsw #mod-scrap[aria-pressed="false"],.modsw #mod-pay[aria-pressed="false"]{border-left:0}
+.modsw #mod-pay[aria-pressed="true"] b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2E3F94;margin-right:7px;vertical-align:2px}
+.modsw #mod-scrap[aria-pressed="true"] b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#A0612F;margin-right:7px;vertical-align:2px}
+.toprow{display:flex}.toprow .btn{width:100%}
+.who-line{display:flex;justify-content:flex-end;margin-top:-8px}
+
+/* 選身分的畫面、標題列上的目前身分 */
+.rolebox{display:flex;align-items:center;gap:12px}
+.rolebox .role{background:var(--gold);color:#1B1A10;font-weight:700;font-size:15px;border-radius:999px;padding:6px 14px}
+.rolebox .link{color:var(--band-ink);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.pick{display:flex;flex-direction:column;gap:14px;max-width:560px;width:100%;margin:8px auto 0}
+.pick h1{text-align:center;font-size:26px}.pick p{text-align:center;margin:-6px 0 4px}
+.pickcard{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 12px;text-align:left;font:inherit;cursor:pointer;border:0;border-radius:16px;padding:22px 22px;color:#fff;transition:transform 120ms var(--ease-out),box-shadow 120ms var(--ease-out)}
+.pickcard b{font-size:24px}.pickcard span{font-size:15px;opacity:.92}
+.pickcard i{grid-row:1/3;grid-column:2;font-style:normal;font-size:34px;line-height:1}
+.pickcard{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px 20px}.pickcard i{display:none}
+.pickcard.boss{background:linear-gradient(180deg,#36A06F,var(--go));box-shadow:0 5px 0 var(--go-dark),0 8px 18px rgba(20,85,54,.25)}
+.pickcard.staff{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent));box-shadow:0 5px 0 var(--accent-dark),0 8px 18px rgba(20,25,51,.2)}
+.pickcard:active{transform:translateY(4px)}.pickcard.boss:active{box-shadow:0 1px 0 var(--go-dark)}.pickcard.staff:active{box-shadow:0 1px 0 var(--accent-dark)}
 </style>
 </head>
 <body>
@@ -418,8 +505,10 @@ function api(action, data){
 /* ===== 狀態 ===== */
 var S={view:"apply", tab:"list", me:"", code:"", names:[], pin:"", hasSig:false, reqs:[], sigs:{}, loaded:false, loading:false,
   detail:null, filter:"all", q:"", form:null, msg:"", busy:false, photoCache:{}, boss:{tab:"todo"}, act:null};
-(function(){ try{ var t=sessionStorage.getItem(SKEY)||localStorage.getItem(SKEY); if(t){ var x=JSON.parse(t); S.lastBy=x.lastBy||""; S.code=x.code||""; S.view=x.view||"apply"; } }catch(e){} })();
-function keep(){ try{ localStorage.setItem(SKEY, JSON.stringify({lastBy:S.lastBy, code:S.code, view:S.view})); }catch(e){} }
+(function(){ var picked=false; try{ var t=sessionStorage.getItem(SKEY)||localStorage.getItem(SKEY); if(t){ var x=JSON.parse(t); S.lastBy=x.lastBy||""; S.code=x.code||""; S.view=x.view||"apply"; picked=!!x.picked; } }catch(e){}
+  var w=(location.search.match(/[?&]who=(boss|staff)/)||[])[1]; if(w){ S.view=(w==="boss")?"boss":"apply"; picked=true; }
+  S.pick=!picked; })();
+function keep(){ try{ localStorage.setItem(SKEY, JSON.stringify({lastBy:S.lastBy, code:S.code, view:S.view, picked:!S.pick})); }catch(e){} }
 function blankForm(){ return {editId:null, ver:0, by:S.lastBy||"", cat:"", unit:"", payee:"", amount:"", method:"匯款", bank:"", acct:"", holder:"", purpose:"", due:"", urgent:false, photos:[]}; }
 
 function setStaff(j){ if(j && j.staffSigs) S.staffSigs=j.staffSigs; if(j && j.seal) S.seal=j.seal; }
@@ -435,9 +524,9 @@ function upsert(r){ for(var i=0;i<S.reqs.length;i++) if(S.reqs[i].id===r.id){ S.
 /* ===== 畫面 ===== */
 function render(){
   var h='<header class="top"><div class="brand"><b>倚盟請款簽核</b><span>重要請款・老闆線上核准</span></div>'+
-    '<div class="switch" role="group" aria-label="切換身分"><button type="button" id="sw-apply" data-act="view" data-v="apply" aria-pressed="'+(S.view==="apply")+'">申請人</button><button type="button" id="sw-boss" data-act="view" data-v="boss" aria-pressed="'+(S.view==="boss")+'">老闆審核</button></div></header>';
+    (S.pick?'':'<div class="rolebox"><span class="role">'+(S.view==="boss"?'老闆審核':'總部同仁')+'</span><button type="button" class="link" id="repick" data-act="repick">換身分</button></div>')+'</header>';
   if(!LIVE) h+='<div class="note">樣板模式：資料只存在這台裝置，列表裡標「範例」的是示範資料。老闆審核密碼是 1234。正式上線後會改連公司的試算表。</div>';
-  h+= S.view==="boss" ? bossView() : applyView();
+  h+= S.pick ? pickView() : (S.view==="boss" ? bossView() : applyView());
   $("app").innerHTML=h;
   after();
 }
@@ -445,9 +534,7 @@ function applyView(){
   if(LIVE && (!S.code || !S.names.length)) return loginView();
   if(S.mod==="scrap") return modSwitch()+scrapApplyView();
   var pend=S.reqs.filter(function(r){return r.status==="pending";}).length, rej=S.reqs.filter(function(r){return r.status==="rejected";}).length;
-  var h=modSwitch()+'<nav class="tabs"><button type="button" id="tab-list" data-act="tab" data-v="list" aria-pressed="'+(S.tab==="list"&&!S.detail)+'">請款單</button>'+
-    '<button type="button" id="tab-new" data-act="tab" data-v="new" aria-pressed="'+(S.tab==="new"&&!S.detail)+'">'+(S.form&&S.form.editId?"修改請款單":"新增請款")+'</button>'+
-    (LIVE?'<span class="who"><button type="button" class="link small" data-act="logout">登出</button></span>':'')+'</nav>';
+  var h=modSwitch()+topRow(S.detail?"":(S.tab==="new"?'<button type="button" class="btn quiet" id="tab-list" data-act="tab" data-v="list">← 回請款單列表</button>':'<button type="button" class="btn go big" id="tab-new" data-act="tab" data-v="new">＋ 新增請款單</button>'));
   if(S.msg) h+='<div class="err">'+esc(S.msg)+'</div>';
   if(S.detail) return h+detailView(reqById(S.detail), false);
   if(S.tab==="new") return h+formView();
@@ -489,7 +576,7 @@ function card(r){
     '<span class="t">'+(r.urgent&&(r.status==="pending"||r.status==="approved")?'<span class="urgent">急</span>':'')+esc(r.payee)+(r.demo?' <span class="demo">範例</span>':'')+'</span>'+
     '<span class="a">'+money(r.amount)+'</span>'+
     '<span class="m">'+esc(r.no)+'・'+esc(r.cat)+(r.unit?'・'+esc(r.unit):'')+'・'+esc(r.by)+' 送出 '+fmt(r.at)+'<br>'+esc(r.purpose)+'</span>'+
-    '<span class="s"><span class="pill '+st[1]+'">'+st[0]+'</span></span></button>';
+    '<span class="s"><span class="pill '+st[1]+'">'+st[0]+'</span></span>'+(S.view==="boss"&&r.status==="pending"?'<span class="go-tag">點我審核 ›</span>':'')+'</button>';
 }
 function formView(){
   var f=S.form||(S.form=blankForm());
@@ -598,6 +685,109 @@ function resendBox(r){
   else if(l.chg) h+='<div>這次內容沒有改，只是重新送出。</div>';
   return h+'</div>';
 }
+/* 看單時固定在畫面最下面的按鈕：老闆＝退回／核准，總部＝下一步要做的事。按了會捲到那一區 */
+function actBar(r, boss, isScrap){
+  var b=[];
+  if(boss && r.status==="pending"){
+    var amt=isScrap?money(sTotals(r.items).cost):money(r.amount);
+    b.push('<button type="button" class="btn dangerq" data-act="sheet" data-v="reject">退回</button>');
+    b.push('<button type="button" class="btn go" data-act="sheet" data-v="approve">✓ 核准 '+amt+'</button>');
+  } else if(!boss && r.status==="rejected"){
+    b.push('<button type="button" class="btn" data-act="goto" data-v="pnl-main">修改後重新送出 ↓</button>');
+  } else if(!boss && r.status==="approved"){
+    b.push('<button type="button" class="btn go" data-act="goto" data-v="pnl-main">'+(isScrap?'登記已沖銷 ↓':'登記已付款 ↓')+'</button>');
+  }
+  if(!b.length) return "";
+  return '<div class="actbar-sp"></div><div class="actbar" role="toolbar" aria-label="這張單要做的事">'+b.join("")+'</div>';
+}
+document.addEventListener("click",function(ev){ var t=ev.target.closest&&ev.target.closest('[data-act="goto"]'); if(!t) return;
+  ev.stopPropagation(); var el=document.getElementById(t.getAttribute("data-v")); if(!el) return;
+  el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.remove("flashy"); void el.offsetWidth; el.classList.add("flashy");
+  var f=el.querySelector("textarea"); if(f) setTimeout(function(){ try{ f.focus({preventScroll:true}); }catch(e){} }, 450);
+}, true);
+
+/* ===== A＋B ===== */
+var QUICK_MAX=5000; /* 這個金額以下，老闆可以在清單上直接核准 */
+function pendList(isScrap){ return isScrap ? S.scraps.filter(function(x){return x.status==="pending";}).sort(function(a,b){return a.at-b.at;})
+  : S.reqs.filter(function(x){return x.status==="pending";}).sort(function(a,b){ return (b.urgent-a.urgent)||(a.at-b.at); }); }
+function amtOf(r,isScrap){ return isScrap?sTotals(r.items).cost:r.amount; }
+/* A：清單上每張卡片下面直接有按鈕 */
+function qCard(r,isScrap){
+  var top=isScrap?scard(r):card(r), amt=amtOf(r,isScrap), small=amt<=QUICK_MAX, q=S.qconfirm===r.id;
+  var a='<div class="qacts">';
+  if(S.qbusy===r.id) a+='<button type="button" class="btn go" disabled><span class="spin"></span> 核准中…</button>';
+  else if(q) a+='<button type="button" class="btn quiet" data-act="qNo">取消</button><button type="button" class="btn go" data-act="qYes" data-id="'+esc(r.id)+'" data-s="'+(isScrap?1:0)+'">確定核准 '+money(amt)+'</button>';
+  else if(small) a+='<button type="button" class="btn dangerq" data-act="qOpen" data-id="'+esc(r.id)+'" data-s="'+(isScrap?1:0)+'" data-v="reject">退回</button><button type="button" class="btn go" data-act="qAsk" data-id="'+esc(r.id)+'">✓ 核准</button>';
+  else a+='<button type="button" class="btn go" data-act="qOpen" data-id="'+esc(r.id)+'" data-s="'+(isScrap?1:0)+'">點開審核 ›</button><span class="hint">'+money(QUICK_MAX)+' 以上的單子請點開看完再核准</span>';
+  return '<div class="qwrap">'+top+a+'</div></div>';
+}
+/* B：一次一張，最上面大字摘要 */
+function heroCard(r,isScrap){
+  var list=pendList(isScrap), n=0; for(var i=0;i<list.length;i++) if(list[i].id===r.id) n=i+1;
+  var dots=list.slice(0,8).map(function(x){ return '<i class="'+(x.id===r.id?'on':'')+'"></i>'; }).join("");
+  var h='<section class="hero" aria-label="這張單的重點"><div class="step"><span>第 '+n+' 張／共 '+list.length+' 張等你核准</span><span class="dots">'+dots+'</span></div>';
+  if(isScrap){ var t=sTotals(r.items);
+    h+='<div class="who">'+esc(sKindTitle(r.items).replace("申請單",""))+'</div><div class="amt">'+money(t.cost)+'</div><div class="why">'+t.n+' 項、'+t.qty+' 件要報廢</div>'+
+      '<dl><dt>承辦人</dt><dd>'+esc(r.by)+'</dd><dt>品項</dt><dd>'+esc((r.items||[]).slice(0,3).map(function(it){return it.name;}).join("、")+((r.items||[]).length>3?" 等":""))+'</dd></dl>';
+  } else {
+    h+='<div class="who">'+(r.urgent?'<span class="urgent">急件</span> ':'')+'付給 '+esc(r.payee)+'</div><div class="amt">'+money(r.amount)+'</div><div class="why">'+esc(r.purpose)+'</div>'+
+      '<dl><dt>申請人</dt><dd>'+esc(r.by)+'</dd><dt>付款方式</dt><dd>'+esc(r.method)+(r.method==="匯款"?' · '+esc(r.bank):'')+'</dd>'+(r.due?'<dt>希望付款</dt><dd>'+fmtD(r.due)+' 前</dd>':'')+'<dt>單據照片</dt><dd>'+((r.photos||[]).length?(r.photos.length+' 張（在下面）'):'沒有附')+'</dd></dl>';
+  }
+  return h+'<div class="more">完整的單子在下面，看完按最下面的按鈕</div></section>';
+}
+/* 底部彈出的確認視窗（核准／退回），沿用原本的欄位和按鈕，所以核准、退回的流程不變 */
+function bossSheet(r,isScrap){
+  var h='';
+  if(!S.sheet) return h;
+  var busy=isScrap?S.sbusy:S.busy, amt=money(amtOf(r,isScrap));
+  var sig=S.sigs[Object.keys(S.sigs).map(Number).sort(function(a,b){return b-a;})[0]]||"";
+  h+='<div class="sheet-bg" data-act="sheetBg"><div class="sheet" role="dialog" aria-modal="true" aria-label="'+(S.sheet==="approve"?"確認核准":"退回")+'"><span class="grab"></span>';
+  if(S.sheet==="approve"){
+    h+='<h2>確認核准</h2><div class="sum2"><b>'+amt+'</b>'+(isScrap?'報廢 '+sTotals(r.items).n+' 項':'付給 '+esc(r.payee))+'</div>'+
+      (sig?'<div class="small muted" style="text-align:center">這個簽名和公司章會蓋上去</div><div class="sigprev"><img alt="你的簽名" src="'+sig+'"></div>':'')+
+      '<label class="f" for="'+(isScrap?'sap-note':'ap-note')+'">給總部的備註<span class="hint">可以不填</span><input type="text" id="'+(isScrap?'sap-note':'ap-note')+'"></label>'+
+      '<button type="button" class="btn go big"'+(isScrap?'':' id="btn-approve"')+' data-act="'+(isScrap?'sApprove':'approve')+'">'+(busy==="approve"?'<span class="spin"></span> 核准中…':'確定核准 '+amt)+'</button>';
+  } else {
+    h+='<h2>退回這張單</h2><div class="sum2">寫下原因，'+(isScrap?'總部':'申請人')+'改好會重新送給你</div>'+
+      '<label class="f" for="'+(isScrap?'srj-reason':'rj-reason')+'">退回原因<textarea id="'+(isScrap?'srj-reason':'rj-reason')+'" placeholder="例如：先比兩家價格再送"></textarea></label>'+
+      '<div id="'+(isScrap?'srj-msg':'rj-msg')+'" class="err" hidden></div>'+
+      '<button type="button" class="btn danger big"'+(isScrap?'':' id="btn-reject"')+' data-act="'+(isScrap?'sReject':'reject')+'">'+(busy==="reject"?'<span class="spin"></span> 退回中…':'確定退回')+'</button>';
+  }
+  h+='<button type="button" class="btn quiet" data-act="sheetBg">先不要</button></div></div>';
+  return h;
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest&&ev.target.closest("[data-act]"); if(!t) return; var a=t.getAttribute("data-act");
+  if(a==="sheetBg"){ if(t.classList.contains("sheet-bg") && ev.target!==t) return; ev.stopPropagation(); if(S.busy||S.sbusy) return; S.sheet=null; render(); return; }
+  if(a==="sheet"){ ev.stopPropagation(); S.sheet=t.getAttribute("data-v"); render();
+    setTimeout(function(){ var f=document.querySelector(".sheet textarea"); if(f) try{ f.focus(); }catch(e){} }, 120); return; }
+  if(a==="qAsk"){ ev.stopPropagation(); S.qconfirm=t.getAttribute("data-id"); render(); return; }
+  if(a==="qNo"){ ev.stopPropagation(); S.qconfirm=null; render(); return; }
+  if(a==="qOpen"){ ev.stopPropagation(); var sc=t.getAttribute("data-s")==="1"; S.qconfirm=null; S.flash="";
+    if(sc) S.sdetail=t.getAttribute("data-id"); else S.detail=t.getAttribute("data-id");
+    S.sheet=t.getAttribute("data-v")||null; render(); try{ window.scrollTo(0,0); }catch(e){} return; }
+  if(a==="qYes"){ ev.stopPropagation(); var id=t.getAttribute("data-id"), isS=t.getAttribute("data-s")==="1", r=isS?scrapById(id):reqById(id); if(!r||S.qbusy) return;
+    S.qbusy=id; render();
+    api(isS?"gmScrapApprove":"gmApprove",{pin:S.pin, id:r.id, ver:r.ver, note:""}).then(function(j){ S.qbusy=null; S.qconfirm=null; if(isS) supsert(j.req); else upsert(j.req);
+      var left=pendList(isS).length; S.flash=j.req.no+' 已核准'+(left?'，還有 '+left+' 張':'，等你核准的都處理完了'); render(); },
+      function(e){ S.qbusy=null; S.qconfirm=null; S.msg=errText(e); render(); });
+    return; }
+  if(/^(open|sOpen|back|sBack|btab|sBtab|view|sMod|bossOut)$/.test(a)){ S.sheet=null; S.qconfirm=null; }
+}, true);
+/* 總部畫面：單據切換下面只放一顆「新增」或「回列表」 */
+function topRow(btn){ return (btn?'<div class="toprow">'+btn+'</div>':'')+(LIVE?'<div class="who-line"><button type="button" class="link small" data-act="logout">登出</button></div>':''); }
+/* 打開時先選身分（選過會記住，下次直接進去） */
+function pickView(){
+  return '<section class="pick" aria-label="選擇身分"><h1>請問你是？</h1><p class="muted">選一次就會記住，下次打開會直接進去。</p>'+
+    '<button type="button" class="pickcard boss" id="pick-boss" data-act="pick" data-v="boss"><b>我是老闆</b><span>審核請款、報廢，簽名核准</span><i>›</i></button>'+
+    '<button type="button" class="pickcard staff" id="pick-apply" data-act="pick" data-v="apply"><b>我是總部同仁</b><span>送請款、送報廢、登記付款</span><i>›</i></button></section>';
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest&&ev.target.closest("[data-act]"); if(!t) return; var a=t.getAttribute("data-act");
+  if(a==="repick"){ ev.stopPropagation(); saveForm(); S.pick=true; S.sheet=null; render(); try{ window.scrollTo(0,0); }catch(e){} return; }
+  if(a==="pick"){ ev.stopPropagation(); var v=t.getAttribute("data-v"); S.pick=false; S.view=v; S.detail=null; S.sdetail=null; S.msg=""; S.act=null; S.loaded=false; S.reqs=[]; S.flash="";
+    keep(); if(v==="apply") startApply(); else if(S.pin) load(); else render(); return; }
+}, true);
 function flashHtml(){ return S.flash?'<div class="flash" role="status">'+esc(S.flash)+'</div>':""; }
 /* 換到別張單、回列表、切換畫面時，把「已核准」那行提示收掉 */
 document.addEventListener("click",function(ev){ var t=ev.target.closest&&ev.target.closest("[data-act]"); if(!t) return;
@@ -606,6 +796,7 @@ document.addEventListener("click",function(ev){ var t=ev.target.closest&&ev.targ
 function nextPay(){ var t=S.reqs.filter(function(r){return r.status==="pending";}).sort(function(a,b){ return (b.urgent-a.urgent)||(a.at-b.at); }); return t[0]||null; }
 function nextScrap(){ var t=S.scraps.filter(function(r){return r.status==="pending";}).sort(function(a,b){ return a.at-b.at; }); return t[0]||null; }
 function afterBoss(word, r, isScrap){
+  S.sheet=null;
   var n=isScrap?nextScrap():nextPay(), left=(isScrap?S.scraps:S.reqs).filter(function(x){return x.status==="pending";}).length;
   if(isScrap) S.sdetail=n?n.id:null; else S.detail=n?n.id:null;
   S.flash=r.no+' 已'+word+(n?'，這是下一張（還有 '+left+' 張）':'，等你核准的都處理完了');
@@ -616,10 +807,12 @@ function detailView(r, boss){
   var h='<div class="row"><button type="button" class="btn quiet sm" id="btn-back" data-act="back">← 回列表</button></div>';
   if(r.status==="rejected") h+='<div class="reject"><b>老闆退回原因：</b>'+esc(r.rejectReason)+'</div>';
   h+=resendBox(r);
+  if(boss && r.status==="pending") h+=heroCard(r,false);
   h+=slip(r);
   h+='<div class="row"><button type="button" class="btn quiet sm" id="btn-img" data-act="slipImg">'+(S.imgBusy?'<span class="spin"></span> 產生中…':'存成圖片')+'</button><span class="small muted">把這張請款單（含簽名）存成圖片，可以傳 LINE 或列印</span></div>';
   h+='<section class="panel"><h2>單據照片</h2>'+photosBlock(r)+'</section>';
   h+= boss ? bossActions(r) : applyActions(r);
+  h+= actBar(r, boss, false);
   h+='<section class="panel"><h2>處理紀錄</h2><ul class="timeline">'+(r.log||[]).map(function(l){ return '<li><span>'+fmt(l.t)+'</span><b style="font-weight:500">'+esc(l.who)+'　'+esc(l.what)+'</b></li>'; }).join("")+'</ul></section>';
   return h;
 }
@@ -631,9 +824,9 @@ function applyActions(r){
     else h+='<div class="row"><button type="button" class="btn dangerq sm" id="btn-wd" data-act="withdraw">撤回請款單</button></div>';
     h+='</section>';
   } else if(r.status==="rejected"){
-    h+='<section class="panel"><h2>修改後重新送出</h2><div class="small muted">照老闆的意見改好，會用同一個單號重新送給老闆。</div><div class="row"><button type="button" class="btn" id="btn-edit" data-act="edit">修改這張請款單</button></div></section>';
+    h+='<section class="panel" id="pnl-main"><h2>修改後重新送出</h2><div class="small muted">照老闆的意見改好，會用同一個單號重新送給老闆。</div><div class="row"><button type="button" class="btn" id="btn-edit" data-act="edit">修改這張請款單</button></div></section>';
   } else if(r.status==="approved"){
-    h+='<section class="panel"><h2>登記付款</h2><div class="small muted">錢付出去之後在這裡登記，列表就會變成「已付款」。</div>'+
+    h+='<section class="panel" id="pnl-main"><h2>登記付款</h2><div class="small muted">錢付出去之後在這裡登記，列表就會變成「已付款」。</div>'+
       '<label class="f" for="pay-by">付款登記人<select id="pay-by"><option value="">請選擇</option>'+S.names.map(function(n){ return '<option'+(S.payBy===n?' selected':'')+'>'+esc(n)+'</option>'; }).join("")+'</select></label>'+
       mySigHtml("pay", S.payBy, "付款人")+
       '<div id="pay-msg" class="err" hidden></div>'+
@@ -661,7 +854,7 @@ function bossView(){
   var rows=S.boss.tab==="todo"?todo:done.slice(0,60);
   if(S.loading && !S.loaded) return h+'<div class="empty"><span class="spin"></span> 讀取中…</div>';
   if(!rows.length) return h+'<div class="empty">'+(S.boss.tab==="todo"?'目前沒有要核准的請款單。':'還沒有處理過的請款單。')+'</div>';
-  return h+'<div class="list">'+rows.map(card).join("")+'</div>';
+  return h+'<div class="list">'+rows.map(function(r){ return S.boss.tab==="todo"?qCard(r,false):card(r); }).join("")+'</div>';
 }
 function bossLogin(){
   if(S.pinLen==null){ S.pinLen=0; api("gmHint",{}).then(function(j){ S.pinLen=Number(j.len)||0; var e=document.getElementById("pin-hint"); if(e) e.innerHTML=S.pinLen>0?'提示：密碼是 <b>'+S.pinLen+' 位數字</b>':'提示：密碼是 4 到 8 位數字'; }, function(){}); }
@@ -687,17 +880,18 @@ function bossMenu(){
     '<div id="pin-msg" class="small" hidden></div><div class="row"><button type="button" class="btn sm" data-act="pinChange">更換密碼</button><button type="button" class="btn quiet sm" data-act="bossMenu">關閉</button></div></section>';
 }
 function bossActions(r){
+  if(r.status==="pending") return bossSheet(r,false);
   if(r.status!=="pending"){
     return '<section class="panel"><div class="small muted">這張目前是「'+(ST[r.status]||[""])[0]+'」，不用再處理。</div></section>';
   }
   var sig=S.sigs[Object.keys(S.sigs).map(Number).sort(function(a,b){return b-a;})[0]]||"";
-  var h='<section class="panel"><h2>核准</h2><div class="small muted">按下核准，下面這個簽名會蓋在請款單的核准欄，總部就可以付款。</div>'+
+  var h='<section class="panel" id="pnl-approve"><h2>核准</h2><div class="small muted">按下核准，下面這個簽名會蓋在請款單的核准欄，總部就可以付款。</div>'+
     (sig?'<div class="sigprev"><img alt="你的簽名" src="'+sig+'"></div>':'')+
     '<label class="f" for="ap-note">給總部的備註<span class="hint">可以不填</span><input type="text" id="ap-note"></label>'+
-    '<button type="button" class="btn" id="btn-approve" data-act="approve">'+(S.busy==="approve"?'<span class="spin"></span> 核准中…':'核准這筆 '+money(r.amount))+'</button></section>';
-  h+='<section class="panel"><h2>退回</h2><div class="small muted">寫下原因，申請人改好可以重新送。</div>'+
+    '<button type="button" class="btn go big" id="btn-approve" data-act="approve">'+(S.busy==="approve"?'<span class="spin"></span> 核准中…':'核准這筆 '+money(r.amount))+'</button></section>';
+  h+='<section class="panel" id="pnl-reject"><h2>退回</h2><div class="small muted">寫下原因，申請人改好可以重新送。</div>'+
     '<label class="f" for="rj-reason">退回原因<textarea id="rj-reason" placeholder="例如：先比兩家價格再送"></textarea></label>'+
-    '<div id="rj-msg" class="err" hidden></div><div class="row"><button type="button" class="btn dangerq" id="btn-reject" data-act="reject">'+(S.busy==="reject"?'<span class="spin"></span> 退回中…':'退回這張請款單')+'</button></div></section>';
+    '<div id="rj-msg" class="err" hidden></div><div class="row"><button type="button" class="btn dangerq big" id="btn-reject" data-act="reject">'+(S.busy==="reject"?'<span class="spin"></span> 退回中…':'退回這張請款單')+'</button></div></section>';
   return h;
 }
 
@@ -1136,14 +1330,12 @@ function scard(r){
     '<span class="t">'+esc(kinds)+'・'+t.n+' 項 '+t.qty+' 件'+(r.demo?' <span class="demo">範例</span>':'')+'</span>'+
     '<span class="a">'+money(t.cost)+'</span>'+
     '<span class="m">'+esc(r.no)+'・'+esc(r.by)+' 送出 '+fmt(r.at)+'<br>'+esc(names)+'</span>'+
-    '<span class="s"><span class="pill '+st[1]+'">'+st[0]+'</span></span></button>';
+    '<span class="s"><span class="pill '+st[1]+'">'+st[0]+'</span></span>'+(S.view==="boss"&&r.status==="pending"?'<span class="go-tag">點我審核 ›</span>':'')+'</button>';
 }
 
 /* ---------- 總部：列表 / 填單 / 詳細 ---------- */
 function scrapApplyView(){
-  var h='<nav class="tabs"><button type="button" id="stab-list" data-act="sTab" data-v="list" aria-pressed="'+(S.stab==="list"&&!S.sdetail)+'">報廢單</button>'+
-    '<button type="button" id="stab-new" data-act="sTab" data-v="new" aria-pressed="'+(S.stab==="new"&&!S.sdetail)+'">'+(S.sform&&S.sform.editId?"修改報廢單":"新增報廢申請")+'</button>'+
-    (LIVE?'<span class="who"><button type="button" class="link small" data-act="logout">登出</button></span>':'')+'</nav>';
+  var h=topRow(S.sdetail?"":(S.stab==="new"?'<button type="button" class="btn quiet" id="stab-list" data-act="sTab" data-v="list">← 回報廢單列表</button>':'<button type="button" class="btn go big" id="stab-new" data-act="sTab" data-v="new">＋ 新增報廢申請</button>'));
   if(S.msg) h+='<div class="err">'+esc(S.msg)+'</div>';
   if(S.sdetail) return h+scrapDetail(scrapById(S.sdetail), false);
   if(S.stab==="new") return h+scrapForm();
@@ -1242,8 +1434,10 @@ function scrapDetail(r, boss){
     '<button type="button" class="btn sm" data-act="sPrint">列印／存成 PDF</button></div>';
   if(r.status==="rejected") h+='<div class="reject"><b>老闆退回原因：</b>'+esc(r.rejectReason)+'</div>';
   h+=resendBox(r);
+  if(boss && r.status==="pending") h+=heroCard(r,true);
   h+='<div class="sp-wrap">'+scrapPaper(r)+'</div>';
   h+= boss ? scrapBossActions(r) : scrapApplyActions(r);
+  h+= actBar(r, boss, true);
   h+='<section class="panel"><h2>處理紀錄</h2><ul class="timeline">'+(r.log||[]).map(function(l){ return '<li><span>'+fmt(l.t)+'</span><b style="font-weight:500">'+esc(l.who)+'　'+esc(l.what)+'</b></li>'; }).join("")+'</ul></section>';
   return h;
 }
@@ -1254,10 +1448,10 @@ function scrapApplyActions(r){
     else h+='<div class="row"><button type="button" class="btn dangerq sm" data-act="sWithdraw">撤回報廢單</button></div>';
     return h+'</section>';
   }
-  if(r.status==="rejected") return '<section class="panel"><h2>修改後重新送出</h2><div class="small muted">照老闆的意見改好，會用同一個單號重新送給老闆。</div><div class="row"><button type="button" class="btn" data-act="sEdit">修改這張報廢單</button></div></section>';
+  if(r.status==="rejected") return '<section class="panel" id="pnl-main"><h2>修改後重新送出</h2><div class="small muted">照老闆的意見改好，會用同一個單號重新送給老闆。</div><div class="row"><button type="button" class="btn" data-act="sEdit">修改這張報廢單</button></div></section>';
   if(r.status==="approved"){
     if(S.woBy==null) S.woBy=S.lastBy||"";
-    return '<section class="panel"><h2>到大禾沖銷後，按「已沖銷」結案</h2><div class="small muted">老闆已核准。請到大禾把這些品項做庫存沖銷，完成後在這裡登記，這張單就結案。</div>'+
+    return '<section class="panel" id="pnl-main"><h2>到大禾沖銷後，按「已沖銷」結案</h2><div class="small muted">老闆已核准。請到大禾把這些品項做庫存沖銷，完成後在這裡登記，這張單就結案。</div>'+
       '<label class="f" for="wo-by">沖銷人<select id="wo-by"><option value="">請選擇</option>'+S.names.map(function(n){ return '<option'+(S.woBy===n?' selected':'')+'>'+esc(n)+'</option>'; }).join("")+'</select></label>'+
       mySigHtml("wo", S.woBy, "沖銷人")+
       '<div class="grid2"><label class="f" for="wo-date">沖銷日期<input type="date" id="wo-date" value="'+today()+'"></label><label class="f" for="wo-note">大禾單號或備註<span class="hint">可以不填</span><input type="text" id="wo-note"></label></div>'+
@@ -1280,18 +1474,19 @@ function scrapBossView(){
   if(S.boss.menu) h+=bossMenu();
   var rows=(S.boss.stab||"todo")==="todo"?todo:done.slice(0,60);
   if(!rows.length) return h+'<div class="empty">'+((S.boss.stab||"todo")==="todo"?'目前沒有要核准的報廢申請。':'還沒有處理過的報廢申請。')+'</div>';
-  return h+'<div class="list">'+rows.map(scard).join("")+'</div>';
+  return h+'<div class="list">'+rows.map(function(r){ return (S.boss.stab||"todo")==="todo"?qCard(r,true):scard(r); }).join("")+'</div>';
 }
 function scrapBossActions(r){
+  if(r.status==="pending") return bossSheet(r,true);
   if(r.status!=="pending") return '<section class="panel"><div class="small muted">這張目前是「'+(SST[r.status]||[""])[0]+'」，不用再處理。</div></section>';
   var sig=S.sigs[Object.keys(S.sigs).map(Number).sort(function(a,b){return b-a;})[0]]||"", t=sTotals(r.items);
-  return '<section class="panel"><h2>核准</h2><div class="small muted">按下核准，你的簽名和公司章會蓋在「主管核准」欄，總部就可以到大禾沖銷。</div>'+
+  return '<section class="panel" id="pnl-approve"><h2>核准</h2><div class="small muted">按下核准，你的簽名和公司章會蓋在「主管核准」欄，總部就可以到大禾沖銷。</div>'+
     (sig?'<div class="sigprev"><img alt="你的簽名" src="'+sig+'"></div>':'')+
     '<label class="f" for="sap-note">給總部的備註<span class="hint">可以不填</span><input type="text" id="sap-note"></label>'+
-    '<button type="button" class="btn" data-act="sApprove">'+(S.sbusy==="approve"?'<span class="spin"></span> 核准中…':'核准報廢 '+t.n+' 項、帳面成本 '+money(t.cost))+'</button></section>'+
-    '<section class="panel"><h2>退回</h2><div class="small muted">寫下原因，總部改好可以重新送。</div>'+
+    '<button type="button" class="btn go big" data-act="sApprove">'+(S.sbusy==="approve"?'<span class="spin"></span> 核准中…':'核准報廢 '+t.n+' 項、帳面成本 '+money(t.cost))+'</button></section>'+
+    '<section class="panel" id="pnl-reject"><h2>退回</h2><div class="small muted">寫下原因，總部改好可以重新送。</div>'+
     '<label class="f" for="srj-reason">退回原因<textarea id="srj-reason" placeholder="例如：iPhone 13 展示機先留著當備品"></textarea></label>'+
-    '<div id="srj-msg" class="err" hidden></div><div class="row"><button type="button" class="btn dangerq" data-act="sReject">'+(S.sbusy==="reject"?'<span class="spin"></span> 退回中…':'退回這張報廢單')+'</button></div></section>';
+    '<div id="srj-msg" class="err" hidden></div><div class="row"><button type="button" class="btn dangerq big" data-act="sReject">'+(S.sbusy==="reject"?'<span class="spin"></span> 退回中…':'退回這張報廢單')+'</button></div></section>';
 }
 
 /* ---------- 掛進原本的畫面 ---------- */
@@ -1378,7 +1573,7 @@ function startApply(){
   api("init",{code:S.code}).then(function(j){ S.names=j.names||[]; load(); }, function(e){ S.code=""; keep(); S.msg=errText(e); render(); });
 }
 if(!LIVE){ S.names=ldb().names; }
-if(S.view==="apply") startApply(); else render();
+if(S.pick) render(); else if(S.view==="apply") startApply(); else render();
 </script>
 
 </body>
