@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>倚盟請款簽核</title>
+<title>倚盟總部簽核</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -523,7 +523,7 @@ function upsert(r){ for(var i=0;i<S.reqs.length;i++) if(S.reqs[i].id===r.id){ S.
 
 /* ===== 畫面 ===== */
 function render(){
-  var h='<header class="top"><div class="brand"><b>倚盟請款簽核</b><span>重要請款・老闆線上核准</span></div>'+
+  var h='<header class="top"><div class="brand"><b>倚盟總部簽核</b><span>請款・報廢・老闆線上核准</span></div>'+
     (S.pick?'':'<div class="rolebox"><span class="role">'+(S.view==="boss"?'老闆審核':'總部同仁')+'</span><button type="button" class="link" id="repick" data-act="repick">換身分</button></div>')+'</header>';
   if(!LIVE) h+='<div class="note">樣板模式：資料只存在這台裝置，列表裡標「範例」的是示範資料。老闆審核密碼是 1234。正式上線後會改連公司的試算表。</div>';
   h+= S.pick ? pickView() : (S.view==="boss" ? bossView() : applyView());
@@ -1495,8 +1495,8 @@ var _render=render;
 render=function(){
   document.documentElement.classList.toggle("mod-scrap", S.mod==="scrap");
   _render();
-  var brand=document.querySelector(".brand"); if(brand){ brand.querySelector("b").textContent=S.mod==="scrap"?"倚盟報廢申請":"倚盟請款簽核"; brand.querySelector("span").textContent=S.mod==="scrap"?"配件・展示機報廢・老闆線上核准":"重要請款・老闆線上核准"; }
-  try{ document.title=S.mod==="scrap"?"倚盟報廢申請":"倚盟請款簽核"; }catch(e){}
+  var brand=document.querySelector(".brand"); if(brand){ brand.querySelector("b").textContent="倚盟總部簽核"; brand.querySelector("span").textContent="請款・報廢・老闆線上核准"; }
+  try{ document.title="倚盟總部簽核"; }catch(e){}
 };
 function scrapRestorePins(keepv){ for(var k in keepv){ var e=$(k); if(e) e.value=keepv[k]; } }
 function sMsg(id,txt){ var m=$(id); if(m){ m.hidden=false; m.textContent=txt; m.scrollIntoView({block:"center"}); } }
