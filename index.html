@@ -145,6 +145,9 @@ textarea{min-height:84px;resize:vertical}
 .boxes .wait{color:#8A949A}
 @media (max-width:440px){.boxes h3{letter-spacing:.1em}.boxes .in img{max-height:50px}}
 .reject{background:var(--seal-soft);color:var(--seal);border-radius:var(--r);padding:12px 14px;font-size:14px}
+.resend{background:var(--warn-soft);color:var(--ink);border-radius:var(--r);padding:12px 14px;font-size:14px;line-height:1.7}
+.resend b{color:var(--warn)} .resend ul{margin:4px 0 0;padding-left:20px} .resend s{color:var(--muted)} .resend li b{color:var(--ink)}
+.flash{background:var(--ok-soft,#DCF0E5);color:var(--ok);font-weight:700;border-radius:var(--r);padding:10px 14px;font-size:15px}
 .timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
 .timeline li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px}
 .timeline span{font-variant-numeric:tabular-nums}
@@ -380,7 +383,8 @@ var Local={
   resubmit:function(d){ var db=ldb(), r=find(db,d.id); if(r.status!=="rejected") lerr("state"); if(r.ver!==d.ver) lerr("ver"); var sg=localSig(db,d.me,d.sigp);
     var keep=(d.keep||[]).filter(function(p){ return r.photos.indexOf(p)>=0; }), at=Date.now();
     var add=(d.photos||[]).map(function(u,i){ var pid="p"+at+"_"+i; db.photos[pid]=u; return pid; });
-    fill(r,d.req); r.by=d.me; r.bySig=sg; r.photos=keep.concat(add); r.status="pending"; r.rejectReason=""; r.rejectedAt=0; r.ver++; r.log.push({t:at, who:d.me, what:"修改後重新送出"}); lsave(); return {req:strip(r)}; },
+    var chg=reqDiff(r,d.req,keep.length+add.length), prev=r.rejectReason;
+    fill(r,d.req); r.by=d.me; r.bySig=sg; r.photos=keep.concat(add); r.status="pending"; r.rejectReason=""; r.rejectedAt=0; r.ver++; r.log.push({t:at, who:d.me, what:"修改後重新送出", prev:prev, chg:chg}); lsave(); return {req:strip(r)}; },
   withdraw:function(d){ var db=ldb(), r=find(db,d.id); if(r.status!=="pending") lerr("state"); r.status="withdrawn"; r.ver++; r.log.push({t:Date.now(), who:d.me, what:"撤回"}); lsave(); return {req:strip(r)}; },
   pay:function(d){ var db=ldb(), r=find(db,d.id); if(r.status!=="approved") lerr("state"); var sg=localSig(db,d.me,d.sigp); r.status="paid"; r.paidAt=d.date||today(); r.paidNote=d.note||""; r.paidBy=d.me; r.paidSig=sg; r.paidAt2=Date.now(); r.ver++; r.log.push({t:Date.now(), who:d.me, what:"登記已付款"}); lsave(); return {req:strip(r)}; },
   photo:function(d){ var db=ldb(); if(!db.photos[d.id]) lerr("photo"); return {data:db.photos[d.id]}; },
@@ -491,6 +495,7 @@ function formView(){
   var f=S.form||(S.form=blankForm());
   var payees={}; S.reqs.forEach(function(r){ if(r.payee) payees[r.payee]=1; });
   var h='<section class="panel"><div class="eyebrow">'+(f.editId?"修改後重新送出":"新增請款")+'</div><h1>'+(f.editId?"修改請款單":"填寫請款單")+'</h1>';
+  var er=f.editId&&reqById(f.editId); if(er&&er.rejectReason) h+='<div class="reject"><b>老闆退回原因：</b>'+esc(er.rejectReason)+'</div>';
   h+='<label class="f" for="f-by">申請人<select id="f-by"><option value="">請選擇</option>'+S.names.map(function(n){ return '<option'+(f.by===n?' selected':'')+'>'+esc(n)+'</option>'; }).join("")+'</select></label>';
   h+='<label class="f" for="f-cat">請款類別<select id="f-cat"><option value="">請選擇</option>'+CATS.map(function(c){ return '<option'+(f.cat===c?' selected':'')+'>'+c+'</option>'; }).join("")+'</select></label>';
   h+='<div class="grid2"><label class="f" for="f-payee">受款對象<span class="hint">廠商名稱或個人姓名，打過的會自動帶出</span><input type="text" id="f-payee" list="payees" value="'+esc(f.payee)+'" autocomplete="off"></label>'+
@@ -567,10 +572,50 @@ function photosBlock(r){
   if(!r.photos||!r.photos.length) return '<div class="small muted">沒有附單據照片。</div>';
   return '<div class="thumbs">'+r.photos.map(function(id,i){ var src=S.photoCache[id]; return '<button type="button" class="thumb" data-act="viewPhoto" data-id="'+esc(id)+'" aria-label="放大第 '+(i+1)+' 張單據">'+(src?'<img alt="" src="'+src+'">':'<span class="ld"><span class="spin"></span></span>')+'</button>'; }).join("")+'</div>';
 }
+/* 比對退回前後改了哪些欄位（樣板模式用；正式版由後端算） */
+function reqDiff(o,n,photoN){
+  var F=[["cat","請款類別"],["payee","受款對象"],["amount","金額"],["method","付款方式"],["bank","銀行"],["acct","帳號"],["holder","戶名"],["purpose","用途說明"],["due","希望付款日"],["urgent","急件"]], out=[];
+  F.forEach(function(x){ var a=o[x[0]], b=n[x[0]]; if(x[0]==="urgent"){ a=a?"是":"否"; b=b?"是":"否"; } if(x[0]==="amount"){ a=Number(a)||0; b=Number(b)||0; if(a!==b) out.push([x[1],"NT$ "+a.toLocaleString(),"NT$ "+b.toLocaleString()]); return; }
+    a=a==null?"":String(a); b=b==null?"":String(b); if(a!==b) out.push([x[1],a.slice(0,60),b.slice(0,60)]); });
+  var pa=(o.photos||[]).length; if(photoN!=null && photoN!==pa) out.push(["單據照片",pa+" 張",photoN+" 張"]);
+  return out;
+}
+function scrapDiff(o,n){
+  var out=[], ta=sTotals(o.items||[]), tb=sTotals(n.items||[]);
+  var la=(o.items||[]).map(function(i){return i.name+"×"+i.qty;}).join("、"), lb=(n.items||[]).map(function(i){return i.name+"×"+i.qty;}).join("、");
+  if(la!==lb) out.push(["報廢明細",la.slice(0,80),lb.slice(0,80)]);
+  if(ta.cost!==tb.cost) out.push(["帳面成本","NT$ "+ta.cost.toLocaleString(),"NT$ "+tb.cost.toLocaleString()]);
+  if((o.explain||"")!==(n.explain||"")) out.push(["報廢理由說明",(o.explain||"").slice(0,60),(n.explain||"").slice(0,60)]);
+  return out;
+}
+/* 退回後重送：顯示上次退回原因和這次改了哪些地方（老闆、申請人都看得到） */
+function resendBox(r){
+  if(r.status!=="pending"||!r.log||!r.log.length) return "";
+  var l=r.log[r.log.length-1]; if(l.what!=="修改後重新送出"||(!l.prev&&!l.chg)) return "";
+  var h='<div class="resend"><b>這張是退回後重新送出的</b>';
+  if(l.prev) h+='<div>上次退回原因：'+esc(l.prev)+'</div>';
+  if(l.chg&&l.chg.length) h+='<div>這次改了：</div><ul>'+l.chg.map(function(c){ return '<li>'+esc(c[0])+'：<s>'+esc(c[1]||"（空白）")+'</s> → <b>'+esc(c[2]||"（空白）")+'</b></li>'; }).join("")+'</ul>';
+  else if(l.chg) h+='<div>這次內容沒有改，只是重新送出。</div>';
+  return h+'</div>';
+}
+function flashHtml(){ return S.flash?'<div class="flash" role="status">'+esc(S.flash)+'</div>':""; }
+/* 換到別張單、回列表、切換畫面時，把「已核准」那行提示收掉 */
+document.addEventListener("click",function(ev){ var t=ev.target.closest&&ev.target.closest("[data-act]"); if(!t) return;
+  if(/^(open|sOpen|back|sBack|btab|sBtab|view|sMod|bossOut|reload|tab|sTab)$/.test(t.getAttribute("data-act"))) S.flash=""; }, true);
+/* 老闆按完核准／退回，直接跳到下一張等核准的 */
+function nextPay(){ var t=S.reqs.filter(function(r){return r.status==="pending";}).sort(function(a,b){ return (b.urgent-a.urgent)||(a.at-b.at); }); return t[0]||null; }
+function nextScrap(){ var t=S.scraps.filter(function(r){return r.status==="pending";}).sort(function(a,b){ return a.at-b.at; }); return t[0]||null; }
+function afterBoss(word, r, isScrap){
+  var n=isScrap?nextScrap():nextPay(), left=(isScrap?S.scraps:S.reqs).filter(function(x){return x.status==="pending";}).length;
+  if(isScrap) S.sdetail=n?n.id:null; else S.detail=n?n.id:null;
+  S.flash=r.no+' 已'+word+(n?'，這是下一張（還有 '+left+' 張）':'，等你核准的都處理完了');
+  try{ window.scrollTo(0,0); }catch(e){}
+}
 function detailView(r, boss){
   if(!r) return '<div class="empty">找不到這張請款單。<button type="button" class="link" data-act="back">回列表</button></div>';
   var h='<div class="row"><button type="button" class="btn quiet sm" id="btn-back" data-act="back">← 回列表</button></div>';
   if(r.status==="rejected") h+='<div class="reject"><b>老闆退回原因：</b>'+esc(r.rejectReason)+'</div>';
+  h+=resendBox(r);
   h+=slip(r);
   h+='<div class="row"><button type="button" class="btn quiet sm" id="btn-img" data-act="slipImg">'+(S.imgBusy?'<span class="spin"></span> 產生中…':'存成圖片')+'</button><span class="small muted">把這張請款單（含簽名）存成圖片，可以傳 LINE 或列印</span></div>';
   h+='<section class="panel"><h2>單據照片</h2>'+photosBlock(r)+'</section>';
@@ -603,7 +648,7 @@ function bossView(){
   if(!S.pin) return bossLogin();
   if(!S.hasSig || S.boss.sigMode) return sigSetup();
   if(S.mod==="scrap") return modSwitch()+scrapBossView();
-  var h=modSwitch();
+  var h=modSwitch()+flashHtml();
   if(S.msg) h+='<div class="err">'+esc(S.msg)+'</div>';
   if(S.detail) return h+detailView(reqById(S.detail), true);
   var todo=S.reqs.filter(function(r){return r.status==="pending";}).sort(function(a,b){ return (b.urgent-a.urgent)||(a.at-b.at); });
@@ -643,7 +688,7 @@ function bossMenu(){
 }
 function bossActions(r){
   if(r.status!=="pending"){
-    return '<section class="panel"><div class="small muted">這張已經'+(ST[r.status]||[""])[0]+'。</div></section>';
+    return '<section class="panel"><div class="small muted">這張目前是「'+(ST[r.status]||[""])[0]+'」，不用再處理。</div></section>';
   }
   var sig=S.sigs[Object.keys(S.sigs).map(Number).sort(function(a,b){return b-a;})[0]]||"";
   var h='<section class="panel"><h2>核准</h2><div class="small muted">按下核准，下面這個簽名會蓋在請款單的核准欄，總部就可以付款。</div>'+
@@ -879,9 +924,9 @@ document.addEventListener("click",function(ev){
     if(!/^\d{4,8}$/.test(a)) return say("密碼請輸入 4 到 8 位數字。"); if(a!==b) return say("兩次輸入的不一樣。");
     api("gmPin",{pin:S.pin, newPin:a}).then(function(){ S.pin=a; S.pinLen=a.length; $("pin-new").value=""; $("pin-new2").value=""; say("密碼已更換，下次用新密碼進入。",true); }, function(e){ say(errText(e)); }); }
   else if(act==="approve"){ var r3=reqById(S.detail); if(S.busy) return; S.busy="approve"; var note=val("ap-note"); render();
-    api("gmApprove",{pin:S.pin, id:r3.id, ver:r3.ver, note:note}).then(function(j){ S.busy=false; upsert(j.req); render(); }, function(e){ S.busy=false; failReload(e); }); }
+    api("gmApprove",{pin:S.pin, id:r3.id, ver:r3.ver, note:note}).then(function(j){ S.busy=false; upsert(j.req); afterBoss("核准", j.req, false); render(); }, function(e){ S.busy=false; failReload(e); }); }
   else if(act==="reject"){ var r4=reqById(S.detail), why=val("rj-reason"); if(!why){ var rm=$("rj-msg"); rm.hidden=false; rm.textContent=ERR.reason; return; } if(S.busy) return; S.busy="reject"; render();
-    api("gmReject",{pin:S.pin, id:r4.id, ver:r4.ver, reason:why}).then(function(j){ S.busy=false; upsert(j.req); render(); }, function(e){ S.busy=false; failReload(e); }); }
+    api("gmReject",{pin:S.pin, id:r4.id, ver:r4.ver, reason:why}).then(function(j){ S.busy=false; upsert(j.req); afterBoss("退回", j.req, false); render(); }, function(e){ S.busy=false; failReload(e); }); }
 });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !$("viewer").hidden) closeViewer();
   if(e.key==="Enter"){ if(e.target.id==="gm-pin"){ var b=$("btn-gm"); if(b) b.click(); } if(e.target.id==="lg-code"){ var c=$("btn-code"); if(c) c.click(); } } });
@@ -1064,7 +1109,8 @@ function sclean(f){
     var r={id:"s"+at, no:"報"+key+"-"+pad(db.sseq[key]), status:"pending", at:at, by:d.me, bySig:sg, approvedAt:0, approveNote:"", sigVer:0, rejectReason:"", rejectedAt:0, woAt:"", woBy:"", woSig:"", woNote:"", ver:1, log:[{t:at, who:d.me, what:"送出報廢申請"}]};
     for(var k in f) r[k]=f[k]; db.scraps.unshift(r); lsave(); return {req:strip(r)}; };
   Local.scrapResubmit=function(d){ var db=sdb(), r=sfind(db,d.id); if(r.status!=="rejected") lerr("state"); if(r.ver!==d.ver) lerr("ver"); var sg=localSig(db,d.me,d.sigp), f=sclean(d.req);
-    for(var k in f) r[k]=f[k]; r.by=d.me; r.bySig=sg; r.status="pending"; r.rejectReason=""; r.rejectedAt=0; r.ver++; r.log.push({t:Date.now(), who:d.me, what:"修改後重新送出"}); lsave(); return {req:strip(r)}; };
+    var chg=scrapDiff(r,f), prev=r.rejectReason;
+    for(var k in f) r[k]=f[k]; r.by=d.me; r.bySig=sg; r.status="pending"; r.rejectReason=""; r.rejectedAt=0; r.ver++; r.log.push({t:Date.now(), who:d.me, what:"修改後重新送出", prev:prev, chg:chg}); lsave(); return {req:strip(r)}; };
   Local.scrapWithdraw=function(d){ var db=sdb(), r=sfind(db,d.id); if(r.status!=="pending") lerr("state"); r.status="withdrawn"; r.ver++; r.log.push({t:Date.now(), who:d.me||r.by, what:"撤回"}); lsave(); return {req:strip(r)}; };
   Local.scrapWriteOff=function(d){ var db=sdb(), r=sfind(db,d.id); if(r.status!=="approved") lerr("state"); var sg=localSig(db,d.me,d.sigp);
     r.status="done"; r.woAt=d.date||today(); r.woBy=d.me; r.woSig=sg; r.woNote=d.note||""; r.ver++; r.log.push({t:Date.now(), who:d.me, what:"大禾沖銷完成，結案"}); lsave(); return {req:strip(r)}; };
@@ -1118,6 +1164,7 @@ function scrapForm(){
   var f=S.sform||(S.sform=blankScrap()), t=sTotals(f.items);
   var h='<section class="panel"><div class="eyebrow">'+(f.editId?"修改後重新送出":"新增報廢申請")+'</div><h1>'+(f.editId?"修改報廢申請單":"填寫報廢申請單")+'</h1>'+
     '<p class="muted small" style="margin:0">配件和展示機填在同一張。展示機一台一列，要填 IMEI。老闆核准後，再到大禾統一沖銷。</p>';
+  var er=f.editId&&scrapById(f.editId); if(er&&er.rejectReason) h+='<div class="reject"><b>老闆退回原因：</b>'+esc(er.rejectReason)+'</div>';
   h+='<label class="f" for="sf-by">承辦人<select id="sf-by"><option value="">請選擇</option>'+S.names.map(function(n){ return '<option'+(f.by===n?' selected':'')+'>'+esc(n)+'</option>'; }).join("")+'</select></label>';
   h+='<div class="grid2"><label class="f" for="sf-base">盤點基準日<input type="date" id="sf-base" value="'+esc(f.baseDate)+'"></label>'+
      '<label class="f" for="sf-basetext">盤點基準<span class="hint">會印在單子上，例如「批發店點庫存」</span><input type="text" id="sf-basetext" value="'+esc(f.baseText)+'"></label></div>';
@@ -1194,6 +1241,7 @@ function scrapDetail(r, boss){
   var h='<div class="row"><button type="button" class="btn quiet sm" data-act="sBack">← 回列表</button><span class="pill '+st[1]+'">'+st[0]+'</span>'+(r.demo?'<span class="demo">範例</span>':'')+'<span class="grow"></span>'+
     '<button type="button" class="btn sm" data-act="sPrint">列印／存成 PDF</button></div>';
   if(r.status==="rejected") h+='<div class="reject"><b>老闆退回原因：</b>'+esc(r.rejectReason)+'</div>';
+  h+=resendBox(r);
   h+='<div class="sp-wrap">'+scrapPaper(r)+'</div>';
   h+= boss ? scrapBossActions(r) : scrapApplyActions(r);
   h+='<section class="panel"><h2>處理紀錄</h2><ul class="timeline">'+(r.log||[]).map(function(l){ return '<li><span>'+fmt(l.t)+'</span><b style="font-weight:500">'+esc(l.who)+'　'+esc(l.what)+'</b></li>'; }).join("")+'</ul></section>';
@@ -1220,7 +1268,7 @@ function scrapApplyActions(r){
 
 /* ---------- 老闆 ---------- */
 function scrapBossView(){
-  var h='';
+  var h=flashHtml();
   if(S.msg) h+='<div class="err">'+esc(S.msg)+'</div>';
   if(S.sdetail) return h+scrapDetail(scrapById(S.sdetail), true);
   var todo=S.scraps.filter(function(r){ return r.status==="pending"; }).sort(function(a,b){ return a.at-b.at; });
@@ -1235,7 +1283,7 @@ function scrapBossView(){
   return h+'<div class="list">'+rows.map(scard).join("")+'</div>';
 }
 function scrapBossActions(r){
-  if(r.status!=="pending") return '<section class="panel"><div class="small muted">這張已經'+(SST[r.status]||[""])[0]+'。</div></section>';
+  if(r.status!=="pending") return '<section class="panel"><div class="small muted">這張目前是「'+(SST[r.status]||[""])[0]+'」，不用再處理。</div></section>';
   var sig=S.sigs[Object.keys(S.sigs).map(Number).sort(function(a,b){return b-a;})[0]]||"", t=sTotals(r.items);
   return '<section class="panel"><h2>核准</h2><div class="small muted">按下核准，你的簽名和公司章會蓋在「主管核准」欄，總部就可以到大禾沖銷。</div>'+
     (sig?'<div class="sigprev"><img alt="你的簽名" src="'+sig+'"></div>':'')+
@@ -1310,9 +1358,9 @@ document.addEventListener("click",function(ev){
     var wd=val("wo-date")||today(), wn=val("wo-note"); S.sbusy=true; S.lastBy=wb; keep(); render();
     api("scrapWriteOff",{code:S.code, me:wb, id:r2.id, date:wd, note:wn, sigp:ps.p}).then(function(j){ S.sbusy=false; sigDone("wo", wb, j.req.woSig); supsert(j.req); render(); }, function(e){ sFail(e,"wo-msg"); }); }
   else if(act==="sApprove"){ var r3=scrapById(S.sdetail); if(S.sbusy) return; var note=val("sap-note"); S.sbusy="approve"; render();
-    api("gmScrapApprove",{pin:S.pin, id:r3.id, ver:r3.ver, note:note}).then(function(j){ S.sbusy=false; supsert(j.req); render(); }, function(e){ sFail(e); }); }
+    api("gmScrapApprove",{pin:S.pin, id:r3.id, ver:r3.ver, note:note}).then(function(j){ S.sbusy=false; supsert(j.req); afterBoss("核准", j.req, true); render(); }, function(e){ sFail(e); }); }
   else if(act==="sReject"){ var r4=scrapById(S.sdetail), why=val("srj-reason"); if(!why) return sMsg("srj-msg", ERR.reason); if(S.sbusy) return; S.sbusy="reject"; render();
-    api("gmScrapReject",{pin:S.pin, id:r4.id, ver:r4.ver, reason:why}).then(function(j){ S.sbusy=false; supsert(j.req); render(); }, function(e){ sFail(e); }); }
+    api("gmScrapReject",{pin:S.pin, id:r4.id, ver:r4.ver, reason:why}).then(function(j){ S.sbusy=false; supsert(j.req); afterBoss("退回", j.req, true); render(); }, function(e){ sFail(e); }); }
   else if(act==="sPrint"){ document.documentElement.classList.add("printing"); try{ window.print(); }catch(e){} setTimeout(function(){ document.documentElement.classList.remove("printing"); }, 800); }
 });
 /* 換承辦人／沖銷人時，重新顯示那個人留存的簽名 */
