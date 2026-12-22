@@ -707,18 +707,18 @@ document.addEventListener("click",function(ev){ var t=ev.target.closest&&ev.targ
 }, true);
 
 /* ===== A＋B ===== */
-var QUICK_MAX=5000; /* 這個金額以下，老闆可以在清單上直接核准 */
+var QUICK_MAX=0; /* 這個金額以下，老闆可以在清單上直接核准；0＝每張都要點開審核 */
 function pendList(isScrap){ return isScrap ? S.scraps.filter(function(x){return x.status==="pending";}).sort(function(a,b){return a.at-b.at;})
   : S.reqs.filter(function(x){return x.status==="pending";}).sort(function(a,b){ return (b.urgent-a.urgent)||(a.at-b.at); }); }
 function amtOf(r,isScrap){ return isScrap?sTotals(r.items).cost:r.amount; }
 /* A：清單上每張卡片下面直接有按鈕 */
 function qCard(r,isScrap){
-  var top=isScrap?scard(r):card(r), amt=amtOf(r,isScrap), small=amt<=QUICK_MAX, q=S.qconfirm===r.id;
+  var top=isScrap?scard(r):card(r), amt=amtOf(r,isScrap), small=QUICK_MAX>0&&amt<=QUICK_MAX, q=S.qconfirm===r.id;
   var a='<div class="qacts">';
   if(S.qbusy===r.id) a+='<button type="button" class="btn go" disabled><span class="spin"></span> 核准中…</button>';
   else if(q) a+='<button type="button" class="btn quiet" data-act="qNo">取消</button><button type="button" class="btn go" data-act="qYes" data-id="'+esc(r.id)+'" data-s="'+(isScrap?1:0)+'">確定核准 '+money(amt)+'</button>';
   else if(small) a+='<button type="button" class="btn dangerq" data-act="qOpen" data-id="'+esc(r.id)+'" data-s="'+(isScrap?1:0)+'" data-v="reject">退回</button><button type="button" class="btn go" data-act="qAsk" data-id="'+esc(r.id)+'">✓ 核准</button>';
-  else a+='<button type="button" class="btn go" data-act="qOpen" data-id="'+esc(r.id)+'" data-s="'+(isScrap?1:0)+'">點開審核 ›</button><span class="hint">'+money(QUICK_MAX)+' 以上的單子請點開看完再核准</span>';
+  else a+='<button type="button" class="btn go" data-act="qOpen" data-id="'+esc(r.id)+'" data-s="'+(isScrap?1:0)+'">點開審核 ›</button>'+(QUICK_MAX>0?'<span class="hint">'+money(QUICK_MAX)+' 以上的單子請點開看完再核准</span>':'');
   return '<div class="qwrap">'+top+a+'</div></div>';
 }
 /* B：一次一張，最上面大字摘要 */
