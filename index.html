@@ -486,6 +486,34 @@ body{background:var(--b50);line-height:1.7}
 .hello .hi{font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--b500)}
 .hello b{font-size:30px;font-weight:900;letter-spacing:.08em;color:var(--b900);text-shadow:0 1px 0 #fff,0 2px 0 color-mix(in srgb,var(--b300) 70%,transparent),0 4px 8px color-mix(in srgb,var(--b900) 18%,transparent)}
 .hello .hs{font-size:15px;font-weight:600;color:var(--b700);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+
+/* 選身分：卡通人物版 */
+.pick{gap:22px;max-width:640px!important;margin-top:14px}
+.pick h1{display:flex;align-items:center;justify-content:center;gap:14px;font-size:34px;font-weight:900;letter-spacing:.06em;color:var(--b900);margin:0;text-shadow:0 1px 0 #fff,0 3px 0 color-mix(in srgb,var(--b300) 60%,transparent)}
+.pick h1 .spk{width:30px;height:30px;flex-shrink:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg stroke='%23F5B91E' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M18 4l5 9'/%3E%3Cpath d='M8 9l11 9'/%3E%3Cpath d='M4 21l12 3'/%3E%3C/g%3E%3C/svg%3E")}
+.pick h1 .spk.r{transform:scaleX(-1)}
+.pick>p{font-size:15px;font-weight:600;margin:-12px 0 18px}
+.pickcard{position:relative;display:flex!important;align-items:center;justify-content:flex-start;gap:0;text-align:left!important;min-height:112px;padding:14px 18px 14px 232px!important;border-radius:22px;margin-top:22px;overflow:visible}
+.pickcard .av{position:absolute;left:6px;bottom:0;height:150px;max-width:220px;object-fit:contain;object-position:left bottom;width:auto;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.pickcard em{flex-shrink:0;width:3px;align-self:stretch;margin:10px 16px 10px 0;border-radius:2px;background:rgba(255,255,255,.75)}
+.pickcard .tx{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.pickcard .tx b{font-size:27px;font-weight:900;letter-spacing:.06em;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.pickcard .tx span{font-size:14.5px;font-weight:700;opacity:.95}
+.pickcard i{display:grid!important;place-items:center;flex-shrink:0;width:46px;height:46px;border-radius:50%;background:#fff;margin-left:8px;box-shadow:0 3px 6px rgba(0,0,0,.18)}
+.pickcard.boss{background:linear-gradient(170deg,#6CD39C 0%,#2FA567 55%,#1F8A52 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #17683E,0 10px 22px rgba(23,104,62,.25)}
+.pickcard.boss i{color:#1F8A52}
+.pickcard.staff{background:linear-gradient(170deg,#6FB2F2 0%,#3D86E0 55%,#2A6ACB 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #1E4F9A,0 10px 22px rgba(30,79,154,.25)}
+.pickcard.staff i{color:#2A6ACB}
+.pickcard.boss:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 1px 0 #17683E}
+.pickcard.staff:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 1px 0 #1E4F9A}
+@media (max-width:420px){.pick h1{font-size:28px}.pickcard{padding:12px 10px 12px 146px!important;min-height:100px}.pickcard .av{height:118px;width:142px;max-width:none;object-fit:cover;object-position:left bottom;left:2px}.pickcard em{display:none}.pickcard .tx b{font-size:21px;letter-spacing:.03em}.pickcard .tx span{font-size:12px;white-space:nowrap}.pickcard i{width:36px;height:36px;margin-left:4px}}
+
+/* 選身分：單據插畫 */
+.pickcard{padding:14px 18px 14px 18px!important;margin-top:4px;min-height:104px}
+.pickcard .ico{flex-shrink:0;width:72px;height:72px;margin-right:2px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.15))}
+.pickcard em{margin-left:12px}
+.pickcard .tx b{position:relative;display:inline-block;align-self:flex-start}
+@media (max-width:420px){.pickcard{padding:12px 12px!important;min-height:96px}.pickcard .ico{width:60px;height:60px}.pickcard .ico svg{width:60px;height:60px}.pickcard em{display:block;margin:10px 12px 10px 8px}.pickcard .tx b{font-size:21px!important}}
 </style>
 </head>
 <body>
@@ -919,9 +947,10 @@ function statTiles(defs, cur, act){
 }
 /* 打開時先選身分（選過會記住，下次直接進去） */
 function pickView(){
-  return '<section class="pick" aria-label="選擇身分"><h1>請問你是？</h1><p class="muted">選一次就會記住，下次打開會直接進去。</p>'+
-    '<button type="button" class="pickcard boss" id="pick-boss" data-act="pick" data-v="boss"><b>我是老闆</b><span>審核請款、報廢，簽名核准</span><i>›</i></button>'+
-    '<button type="button" class="pickcard staff" id="pick-apply" data-act="pick" data-v="apply"><b>我是總部同仁</b><span>送請款、送報廢、登記付款</span><i>›</i></button></section>';
+  var arr='<i aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
+  return '<section class="pick" aria-label="選擇身分"><h1><span class="spk l"></span>請問你是？<span class="spk r"></span></h1><p class="muted">選一次就會記住，下次打開會直接進去。</p>'+
+    '<button type="button" class="pickcard boss" id="pick-boss" data-act="pick" data-v="boss"><span class="ico" aria-hidden="true"><svg viewBox="0 0 72 72" width="72" height="72"><rect x="8" y="10" width="40" height="52" rx="5" fill="#fff"/><rect x="15" y="20" width="24" height="4" rx="2" fill="#B9DCC8"/><rect x="15" y="29" width="18" height="4" rx="2" fill="#B9DCC8"/><circle cx="44" cy="46" r="15" fill="#fff" stroke="#D2433A" stroke-width="3.5"/><text x="44" y="53" text-anchor="middle" font-size="18" font-weight="900" fill="#D2433A" font-family="Noto Serif CJK TC,PMingLiU,serif">准</text><path d="M48 8l10 0 0 10-5 6-5-6z" fill="#F5B91E" stroke="#B98200" stroke-width="2" stroke-linejoin="round" transform="rotate(25 53 16)"/></svg></span><em></em><span class="tx"><b>我是老闆</b><span>審核請款、報廢，簽名核准</span></span>'+arr+'</button>'+
+    '<button type="button" class="pickcard staff" id="pick-apply" data-act="pick" data-v="apply"><span class="ico" aria-hidden="true"><svg viewBox="0 0 72 72" width="72" height="72"><rect x="10" y="14" width="34" height="46" rx="5" fill="#DCEBFF" transform="rotate(-8 27 37)"/><rect x="16" y="10" width="34" height="46" rx="5" fill="#fff"/><rect x="22" y="19" width="22" height="4" rx="2" fill="#B8CFF0"/><rect x="22" y="28" width="16" height="4" rx="2" fill="#B8CFF0"/><rect x="22" y="37" width="20" height="4" rx="2" fill="#B8CFF0"/><path d="M66 30L42 46l8 3 3 9 5-7z" fill="#F5B91E" stroke="#B98200" stroke-width="2" stroke-linejoin="round"/></svg></span><em></em><span class="tx"><b>我是總部同仁</b><span>送請款、送報廢、登記付款</span></span>'+arr+'</button></section>';
 }
 document.addEventListener("click",function(ev){
   var t=ev.target.closest&&ev.target.closest("[data-act]"); if(!t) return; var a=t.getAttribute("data-act");
