@@ -560,6 +560,7 @@ html body{background:linear-gradient(180deg,var(--b100) 0,var(--b50) 340px) no-r
 .chg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:10px 12px;border-radius:12px;background:var(--b50);border:1px solid var(--b100)}.chg span{font-weight:700;color:var(--b700)}.chg small{flex-basis:100%;color:var(--muted)}
 .gseg{display:flex;gap:7px;flex-wrap:wrap}.gseg button{font:inherit;font-size:14.5px;font-weight:700;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}.gseg button[aria-pressed="true"]{background:var(--b700);color:#fff;border-color:transparent}
 .atip{display:flex;gap:10px;align-items:center;background:var(--b100);color:var(--b900);border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:700;line-height:1.6}.atip svg{color:var(--b500)}
+.acklink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 14px;color:var(--b700);font-size:15.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .pinnag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#FFF3CC;border:1px solid #EBCB74;color:#6B4A00;border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.6}.pinnag span{flex:1 1 200px}
 /* 待我核准 */
 .modsw.m3,.modsw.m4{grid-template-columns:repeat(3,1fr)}.modsw.m4{grid-template-columns:repeat(4,1fr)}
@@ -1562,7 +1563,7 @@ function modSwitch(){
   var sp=S.scraps.filter(function(r){ return r.status==="pending"; }).length, sa=S.scraps.filter(function(r){ return r.status==="approved"; }).length;
   var pp=S.reqs.filter(function(r){ return r.status==="pending"; }).length;
   var badgeS=S.view==="boss"?sp:sa, badgeP=S.view==="boss"?pp:0;
-  return '<nav class="modsw'+(S.view==="boss"?(annShow()?' m4':' m3'):'')+'" aria-label="選擇單據">'+allTab()+
+  return '<nav class="modsw'+(S.view==="boss"&&annShow()?' m4':' m3')+'" aria-label="選擇單據">'+allTab()+
     '<button type="button" id="mod-pay" data-act="sMod" data-v="pay" aria-pressed="'+(S.mod==="pay"&&!S.all)+'">'+ic("coin",28)+'<span class="l"><b>請款單</b>'+(badgeP?'<i>'+badgeP+'</i>':'')+'</span><small>要付的錢</small></button>'+
     '<button type="button" id="mod-scrap" data-act="sMod" data-v="scrap" aria-pressed="'+(S.mod==="scrap"&&!S.all)+'">'+ic("box",28)+'<span class="l"><b>報廢申請</b>'+(badgeS?'<i>'+badgeS+'</i>':'')+'</span><small>配件、展示機</small></button>'+annTab()+'</nav>';
 }
@@ -1824,7 +1825,11 @@ S.anns=[]; S.annErr=""; S.annLoading=false; S.abusy=false; S.all=false; S.adetai
 function annShow(){ return ANN_ON && S.view==="boss"; }
 function annTodo(){ return S.anns.filter(function(x){ return x.status==="pending"; }); }
 function annById(id){ return S.anns.filter(function(x){ return x.id===id; })[0]; }
-function annTab(){ if(!annShow()) return ""; var n=annTodo().length;
+/* 連到公告簽收：寫公告、上傳目標、發布都在那邊 */
+var ACK_URL="https://emotwm-bit.github.io/ack/";
+function ackLink(t){ return '<a class="acklink" href="'+ACK_URL+'" target="_blank" rel="noopener">'+ic("horn",18)+'<span>'+t+' ↗</span></a>'; }
+document.addEventListener("click",function(ev){ var t=ev.target.closest&&ev.target.closest('[data-act="goAck"]'); if(t){ ev.stopPropagation(); window.open(ACK_URL,"_blank","noopener"); } },true);
+function annTab(){ if(S.view!=="boss") return '<button type="button" id="mod-ack" data-act="goAck">'+ic("horn",28)+'<span class="l"><b>公告・目標</b></span><small>到公告簽收 ↗</small></button>'; if(!annShow()) return ""; var n=annTodo().length;
   return '<button type="button" id="mod-ann" data-act="sMod" data-v="ann" aria-pressed="'+(S.mod==="ann"&&!S.all)+'">'+ic("horn",28)+'<span class="l"><b>公告・目標</b>'+(S.annErr?'<i>?</i>':n?'<i>'+n+'</i>':'')+'</span><small>發布前核准</small></button>'; }
 /* 公告的寫法跟公告簽收一樣，所以用同一套規則讀 */
 function aClauses(src){ var out=[],cur=null;
@@ -1906,7 +1911,7 @@ function annBossView(){
   h+='<nav class="tabs"><button type="button" data-act="aTab" data-v="todo" aria-pressed="'+(S.atab==="todo")+'">'+ic("wait",17)+'等你核准（'+todo.length+'）</button><button type="button" id="at-done" data-act="aTab" data-v="done" aria-pressed="'+(S.atab==="done")+'">'+ic("ok",17)+'已處理</button></nav>';
   var rows=S.atab==="todo"?todo:done;
   if(!rows.length) return h+'<div class="empty">'+(S.atab==="todo"?(S.annErr?'公告和業績目標還讀不到，請按上面的「再試一次」。':'目前沒有要核准的公告或業績目標。'):'還沒有處理過的公告或業績目標。')+'</div>';
-  return h+'<div class="list">'+rows.map(aCard).join("")+'</div>'; }
+  return h+'<div class="list">'+rows.map(aCard).join("")+'</div>'+(S.atab==="todo"?'':ackLink("到公告簽收看發布了沒")); }
 function aInfo(l,c){ return '<div class="ainf '+(c||'')+'">'+l.map(function(x){ return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'; }).join("")+'</div>'; }
 function aSec(i,t,b){ return '<section class="panel asec"><h2>'+ic(i,22)+t+'</h2>'+b+'</section>'; }
 function gTab(head,rows){ return '<div class="gt"><table><tr>'+head.map(function(x){ return '<th>'+esc(x)+'</th>'; }).join("")+'</tr>'+rows.map(function(r){ return '<tr class="'+(r.c||'')+'">'+r.v.map(function(x){ return '<td>'+gN(x)+'</td>'; }).join("")+'</tr>'; }).join("")+'</table></div>'; }
@@ -1933,7 +1938,7 @@ function annDetail(r){ if(!r) return '<div class="empty">找不到這一件。<b
     else if(d.sup) b+=gTab([""].concat(d.sup.cols),d.sup.rows.map(function(x){ return {v:x}; }));
     h+=aSec("list","個人目標",b);
   }
-  if(r.status!=="pending") return h+(r.status==="approved"?'<div class="atip">'+ic("ok",22)+'<span>你在 '+fmt(r.doneAt)+' 核准。'+(goal?'':'總部按「發布」後，同仁才看得到。')+'</span></div>':'');
+  if(r.status!=="pending") return h+(r.status==="approved"?'<div class="atip">'+ic("ok",22)+'<span>你在 '+fmt(r.doneAt)+' 核准。'+(goal?'':'總部按「發布」後，同仁才看得到。')+'</span></div>'+ackLink(goal?"到公告簽收看誰確認了":"到公告簽收看發布了沒"):'');
   h+='<div class="atip">'+ic(goal?"user":"horn",22)+'<span>'+(goal?'核准後，區督導、店經理、同仁會依序確認簽名。':'核准後不會馬上發出去，總部按「發布」後同仁才看得到。')+'</span></div>';
   h+='<div class="actbar-sp"></div><div class="actbar" role="toolbar" aria-label="這一件要做的事"><button type="button" class="btn dangerq" data-act="aSheet" data-v="reject">退回修改</button><button type="button" class="btn go" id="btn-agree" data-act="aSheet" data-v="approve">✓ 核准'+(goal?'目標':'公告')+'</button></div>';
   if(S.asheet){ var sig=S.sigs[Object.keys(S.sigs).map(Number).sort(function(x,y){return y-x;})[0]]||"";
