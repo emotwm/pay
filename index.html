@@ -560,6 +560,30 @@ html body{background:linear-gradient(180deg,var(--b100) 0,var(--b50) 340px) no-r
 .chg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:10px 12px;border-radius:12px;background:var(--b50);border:1px solid var(--b100)}.chg span{font-weight:700;color:var(--b700)}.chg small{flex-basis:100%;color:var(--muted)}
 .gseg{display:flex;gap:7px;flex-wrap:wrap}.gseg button{font:inherit;font-size:14.5px;font-weight:700;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}.gseg button[aria-pressed="true"]{background:var(--b700);color:#fff;border-color:transparent}
 .atip{display:flex;gap:10px;align-items:center;background:var(--b100);color:var(--b900);border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:700;line-height:1.6}.atip svg{color:var(--b500)}
+.paper{background:#fff;color:#14251F;border:1px solid #D3DCD7;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(20,37,31,.10);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.paper header{background:#0E6A5B;color:#CFE6DF;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px}
+.paper header small{display:block;font-size:14px;font-weight:500}.paper header b{display:block;font-family:var(--display);font-weight:900;font-size:32px;line-height:1.3;color:#fff}
+.paper header p{margin:0;text-align:right;font-size:14px;font-weight:500;line-height:1.6;white-space:nowrap}
+.paper .pb{padding:26px 24px 20px}
+.paper h1.atitle{font-family:var(--display);font-weight:900;font-size:28px;line-height:1.4;margin:0 0 22px;padding:0 0 14px;border-bottom:2px solid #14251F;color:#14251F;text-align:left}
+.paper section{margin:0 0 24px}
+.paper h3{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;font-family:var(--display);font-weight:700;font-size:19.5px;line-height:1.5;color:#14251F}
+.paper .pt{flex:none;background:#0E6A5B;color:#fff;border-radius:4px;font-size:14px;padding:3px 9px;line-height:1.5;margin-top:1px}
+.paper .pi{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.65;margin:0 0 5px}
+.paper .pi s{flex:none;width:23px;height:23px;margin-top:3px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;text-decoration:none}
+.paper .pi mark{font-weight:700;padding:0;border-radius:0}
+.paper .p-ok s{color:#1C7448;background:#DDF1E5}.paper .p-ok mark{color:#1C7448;background:linear-gradient(transparent 62%,#DDF1E5 62%)}
+.paper .p-no s{color:#BF3A2B;background:#F8E3DF}.paper .p-no mark{color:#BF3A2B;background:linear-gradient(transparent 62%,#F8E3DF 62%)}
+.paper .p-warn s{color:#8A5A00;background:#FAEDCB}.paper .p-warn mark{color:#8A5A00;background:linear-gradient(transparent 62%,#FAEDCB 62%)}
+.paper .p-dot s{color:#1F5FA8;background:#DEE9F7}.paper .p-dot mark{color:#1F5FA8;background:linear-gradient(transparent 62%,#DEE9F7 62%)}
+.paper ol{list-style:none;counter-reset:p;margin:8px 0 8px 33px;padding:0}.paper li{counter-increment:p;display:flex;gap:10px;font-size:16px;line-height:1.6;margin:0 0 6px}.paper li::before{content:counter(p);flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:#0E6A5B;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.paper .px{background:#F4F7F5;border-radius:8px;margin:8px 0 8px 33px;padding:10px 14px;font-size:15px;line-height:1.7}.paper .px small{display:block;color:#586962;font-weight:500}.paper .px hr{border:0;border-top:1.5px dashed #D3DCD7;margin:8px 0}
+.paper .pn{margin:6px 0 0 33px;font-size:14px;color:#586962}
+.paper footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #D3DCD7;padding-top:16px}.paper footer small{display:block;font-size:13.5px;color:#586962}.paper footer b{font-family:var(--display);font-size:18px}
+.paper .ps{width:46%;max-width:240px}.paper .ps div{height:64px;border-bottom:1.5px solid #14251F;display:flex;align-items:center;justify-content:center;margin-bottom:4px}.paper .ps img{max-width:90%;max-height:60px;background:none;border:0}
+.paper .pf{margin:16px 0 0;font-size:14px;color:#586962}
+.plaw{display:block!important}.plaw summary{cursor:pointer;font-weight:700;line-height:32px;display:list-item}.plaw p{margin:10px 0 0;font-size:15px;line-height:1.75}
+@media (max-width:600px){.paper header{padding:14px 16px}.paper header b{font-size:27px}.paper header p{font-size:12.5px}.paper .pb{padding:20px 16px 16px}.paper h1.atitle{font-size:24px}.paper h3{font-size:18px}}
 .acklink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 14px;color:var(--b700);font-size:15.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .pinnag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#FFF3CC;border:1px solid #EBCB74;color:#6B4A00;border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.6}.pinnag span{flex:1 1 200px}
 /* 待我核准 */
@@ -1918,12 +1942,9 @@ function gTab(head,rows){ return '<div class="gt"><table><tr>'+head.map(function
 function annDetail(r){ if(!r) return '<div class="empty">找不到這一件。<button type="button" class="link" data-act="aBack">回列表</button></div>';
   var goal=r.kind==="goal", st=A_ST[r.status], h='<div class="row"><button type="button" class="btn quiet sm" id="btn-aback" data-act="aBack">← 回列表</button></div>'; if(S.annMsg){ h+='<div class="err" id="ann-msg">'+esc(S.annMsg)+'</div>'; }
   if(r.status==="rejected") h+='<div class="reject"><b>你寫的退回原因：</b>'+esc(r.reason)+'</div>';
-  h+='<section class="hero"><div class="step"><span class="cat">'+(goal?'業績目標':'公告')+'</span><span class="pill '+st[1]+'">'+st[0]+'</span></div><div class="atitle">'+esc(r.title)+'</div>';
+  if(goal) h+='<section class="hero"><div class="step"><span class="cat">業績目標</span><span class="pill '+st[1]+'">'+st[0]+'</span></div><div class="atitle">'+esc(r.title)+'</div>';
   if(!goal){ var cl=aClauses(r.src), qz=aQuiz(r.qsrc);
-    h+=aInfo([["等級",esc(r.level)],["編號",esc(r.no)],["簽收截止",r.due?fmtD(r.due):"還沒填"],["誰先簽",r.lead?"主管先簽":"大家同時簽"]])+'</section>';
-    h+=aSec("list",'公告條文（'+cl.length+' 條）',cl.map(function(c,i){
-      return '<div class="kl"><div class="t"><small>第 '+(i+1)+' 條</small>'+(c.tag?'<span class="cat">'+esc(c.tag)+'</span>':'')+'</div><b class="kt">'+esc(c.title)+'</b>'+c.items.map(function(it){ return '<p class="k-'+it.k+'"><s>'+({ok:"✓",no:"✕",warn:"⚠",dot:"•"})[it.k]+'</s><span>'+aHl(it.t)+'</span></p>'; }).join("")+
-        (c.route.length?'<ol class="rt">'+c.route.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ol>':'')+(c.ex.length?'<div class="eg"><b>範例</b><br>'+c.ex.map(aHl).join("<br>")+'</div>':'')+(c.note?'<div class="eg">註：'+aHl(c.note)+'</div>':'')+(c.law?'<details class="eg"><summary>看公告原文</summary>'+esc(c.law)+'</details>':'')+'</div>'; }).join(""));
+    h+=aPaper(r,cl,st);
     h+=aSec("ok",'問答題目（'+qz.length+' 題）',qz.map(function(q,i){ return '<div class="kl"><b class="kt">'+(i+1)+'. '+aHl(q.q)+'</b>'+q.ok.map(function(x){ return '<div class="qa ok">✓ '+esc(x)+'</div>'; }).join("")+q.wrong.map(function(x){ return '<div class="qa">✕ '+esc(x)+'</div>'; }).join("")+(q.c?'<small class="muted">答案在第 '+q.c+' 條</small>':'')+'</div>'; }).join(""));
   } else { var d=r.data||{}; d.stores=d.stores||[]; d.changes=d.changes||[]; var K=["RT點","AQ","Device","保險"];
     h+=aInfo(K.map(function(k){ return ["五店 "+k,gN(aSum(d,k))]; }),"n")+'<div class="more">期間 '+esc(d.period)+'・'+esc(r.by)+' 上傳</div></section>';
@@ -1947,6 +1968,19 @@ function annDetail(r){ if(!r) return '<div class="empty">找不到這一件。<b
       '<h2>退回修改</h2><div class="sum2">寫下要改哪裡，總部改好會重新送給你</div><label class="f" for="a-reason">要改哪裡<textarea id="a-reason" placeholder="'+(goal?'例如：凱旋的 AQ 再調高一點':'例如：第 2 條寫清楚一點')+'"></textarea></label><div id="a-msg" class="err" hidden></div><button type="button" class="btn danger big" id="btn-ano" data-act="aNo">'+(S.abusy?'<span class="spin"></span> 退回中…':'確定退回')+'</button>')+
       '<button type="button" class="btn quiet" data-act="aSheetBg">先不要</button></div></div>'; }
   return h; }
+/* 公告照「公告簽收」的公告全圖來排，老闆和同仁看到的是同一個樣子 */
+function aPaper(r,cl,st){ var I={ok:"✓",no:"✕",warn:"!",dot:"•"}, ap=r.status==="approved", sig=S.sigs[Object.keys(S.sigs).map(Number).sort(function(x,y){return y-x;})[0]]||"";
+  var h='<article class="paper"><header><div><small>倚盟電訊有限公司</small><b>'+esc(r.level)+'</b></div><p>公告 '+esc(r.no)+' 號<br>'+(ap?fmtMD(r.doneAt)+' 核准':st[0])+'<br>'+(r.lead?'主管先簽':'大家同時簽')+'</p></header><div class="pb"><h1 class="atitle">'+esc(r.title)+'</h1>';
+  cl.forEach(function(c){ h+='<section><h3>'+(c.tag?'<span class="pt">'+esc(c.tag)+'</span>':'')+'<span>'+esc(c.title)+'</span></h3>'+c.items.map(function(it){ return '<div class="pi p-'+it.k+'"><s>'+I[it.k]+'</s><span>'+aHl(it.t)+'</span></div>'; }).join("");
+    if(c.route.length) h+='<ol>'+c.route.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ol>';
+    if(c.ex.length) h+='<div class="px"><small>範例</small>'+c.ex.map(function(x){ if(/^[-－—–┈\s]+$/.test(x)) return '<hr>'; var t=x.replace(/^[^\u4e00-\u9fffA-Za-z0-9【]+/,""); return t.charAt(0)==="【"?'<div><b>'+esc(t)+'</b></div>':'<div>・'+esc(t)+'</div>'; }).join("")+'</div>';
+    if(c.note) h+='<p class="pn">註：'+esc(c.note.replace(/[【】]/g,""))+'</p>';
+    h+='</section>'; });
+  h+='<footer><div><small>發布單位</small><b>'+((r.unit||"").indexOf("倚盟")>=0?'':'倚盟電訊　')+esc(r.unit||"營運管理部")+'</b></div><div class="ps"><small>核定</small><div>'+(ap&&sig?'<img alt="你的簽名" src="'+sig+'">':'')+'</div><small>總經理'+(ap?'　'+fmtMD(r.doneAt):'')+'</small></div></footer>'+
+    '<p class="pf">'+(r.due?'同仁要在 '+fmtD(r.due)+' 前簽收。':'還沒填簽收截止日。')+'</p></div></article>';
+  var law=cl.map(function(c,i){ return c.law?'<p><b>第 '+(i+1)+' 條</b>　'+esc(c.law)+'</p>':''; }).join("");
+  return h+(law?'<details class="panel plaw"><summary>看公告原文</summary>'+law+'</details>':''); }
+function fmtMD(t){ var d=new Date(t||0); return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate(); }
 function aDone(r,word){ S.asheet=null; if(S.all){ allNext("「"+r.title+"」已"+word); render(); return; } var n=annTodo(); S.adetail=n.length?n[0].id:null; S.gsel="鼎山"; S.ghalf=0;
   S.flash="「"+r.title+"」已"+word+(n.length?"，這是下一件（還有 "+n.length+" 件）":"，等你核准的都處理完了"); render(); window.scrollTo(0,0); }
 document.addEventListener("click",function(ev){
